@@ -1,6 +1,6 @@
 <div align="center">
 
-# 👁️ 곁눈 <sub>Gyeotnun</sub>
+# 👁️ 의심 문자 확인 AI — 곁눈 <sub>Gyeotnun</sub>
 
 **판정하지 않습니다. 함께 확인합니다.**
 
