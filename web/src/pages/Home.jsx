@@ -201,23 +201,97 @@ function ConfirmCluster({ onPhoto, onLink, onText }) {
  */
 
 function StaticDemoHome({ onSubmit, onTraining }) {
+  const arrow = (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 12h16m-7-7 7 7-7 7" />
+    </svg>
+  )
   return (
     <main className="portfolio-demo-home">
-      <img className="portfolio-demo-logo" src={envelopeImg} alt="" aria-hidden="true" />
-      <p className="portfolio-demo-kicker">제8회 K-디지털 트레이닝 해커톤 · 아이디어상</p>
-      <h1>곁눈</h1>
-      <p className="portfolio-demo-lead">판정하지 않습니다. 함께 확인합니다.</p>
-      <div className="portfolio-demo-notice" role="note">
-        <strong>포트폴리오 화면 데모</strong>
-        <p>실제 문자나 사진을 받지 않습니다. 아래 버튼을 누르면 합성 지원금 문자 한 건에 대한 고정 예시가 재생됩니다. OCR·검색·AI 분석은 실행되지 않습니다.</p>
+      <header className="demo-masthead">
+        <div>
+          <img src={import.meta.env.BASE_URL + 'logo-192.png'} width="48" height="48" alt="" />
+          <strong>곁눈</strong>
+          <span>예시 체험</span>
+        </div>
+        <a href="watch.html">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.8" />
+            <path d="M10 7.5v9l7-4.5z" fill="currentColor" />
+          </svg>
+          시연 영상
+        </a>
+      </header>
+
+      <div className="demo-intro">
+        <div>
+          <h1>이 문자, 어디부터<br /><em>확인할까요?</em></h1>
+          <p>곁눈은 진위를 판정하지 않아요.<br />예시로 확인하는 법을 함께 배워요.</p>
+        </div>
+        <svg className="demo-letter" viewBox="0 0 360 250" fill="none" aria-hidden="true">
+          <ellipse cx="181" cy="225" rx="129" ry="11" fill="#C1E5D2" />
+          <g transform="rotate(-8 156 124)">
+            <path d="M48 93 143 21q14-10 28 0l94 72v108q0 13-13 13H61q-13 0-13-13z" fill="#196F51" />
+            <rect x="69" y="53" width="175" height="147" rx="14" fill="white" />
+            <path d="M98 84h54m-54 24h92" stroke="#88BEA7" strokeWidth="11" strokeLinecap="round" />
+            <path d="m48 93 108 69 109-69v108q0 13-13 13H61q-13 0-13-13z" fill="#4FB88E" />
+            <path d="m50 208 94-64q12-8 24 0l95 64q-4 6-12 6H62q-8 0-12-6" fill="#24946C" />
+          </g>
+          <g strokeLinecap="round">
+            <path d="m269 163 47 45" stroke="#124635" strokeWidth="24" />
+            <path d="m287 180 29 28" stroke="#FFB936" strokeWidth="25" />
+            <circle cx="230" cy="126" r="57" fill="#F8FFFC" fillOpacity=".95" stroke="#124635" strokeWidth="12" />
+            <path d="M201 104q9-13 25-14" stroke="#BBE5D3" strokeWidth="7" />
+            <path d="M216 119v8m28-8v8m-25 14q11 10 22 0" stroke="#124635" strokeWidth="7" />
+            <path d="m45 65-18-9m36-10L52 27m236 41 17-13m-30-4 7-20" stroke="#FFB52B" strokeWidth="8" />
+          </g>
+        </svg>
       </div>
-      <button type="button" className="portfolio-demo-primary" onClick={() => onSubmit({ text: '★긴급★ 65세 이상 어르신 전원 매달 40만원 지급 확정! 신청 안 하면 못 받습니다.' })}>
-        합성 문자 확인 흐름 시작
-      </button>
-      <button type="button" className="portfolio-demo-secondary" onClick={onTraining}>
-        5분 훈련 화면 보기
-      </button>
-      <a className="portfolio-demo-repo" href="https://github.com/zln02/gyeotnun" target="_blank" rel="noreferrer">코드·실측 기록 보기 ↗</a>
+
+      <div className="portfolio-demo-notice" role="note">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <rect x="4" y="10" width="16" height="11" rx="3" />
+          <path d="M7 10V7a5 5 0 0 1 10 0v3m-5 4v3" />
+        </svg>
+        <div>
+          <strong>실제 문자나 사진을 받지 않아요.</strong>
+          <p>미리 만든 예시와 답변만 보여 드려요. 사진 속 글자 읽기, 인터넷 검색, AI 분석은 하지 않아요.</p>
+        </div>
+      </div>
+
+      <div className="demo-choices">
+        <button type="button" className="portfolio-demo-primary" aria-labelledby="demo-first demo-example" aria-describedby="demo-example-detail"
+          onClick={() => onSubmit({ text: '★긴급★ 65세 이상 어르신 전원 매달 40만원 지급 확정! 신청 안 하면 못 받습니다.' })}>
+          <span className="demo-topic" id="demo-first">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M3 12a9 9 0 0 1 9-9h8a9 9 0 0 1 9 9v4a9 9 0 0 1-9 9h-8l-7 5 1-8a9 9 0 0 1-3-6z" fill="#ADEACF" />
+              <path d="M10 12h12m-12 5h7" stroke="#14563B" strokeWidth="2.5" strokeLinecap="round" />
+            </svg>
+            지원금 안내 문자
+          </span>
+          <span id="demo-example-detail">“누구나 매달 지원금을 받는다”는 문구를 보고 출처와 지급 조건을 살펴봐요.</span>
+          <span className="demo-action" id="demo-example">예시 문자 확인하기 {arrow}</span>
+        </button>
+
+        <button type="button" className="portfolio-demo-secondary" aria-labelledby="demo-second demo-practice" aria-describedby="demo-practice-detail" onClick={onTraining}>
+          <span className="demo-topic" id="demo-second">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <circle cx="16" cy="16" r="14" fill="#FFE19B" />
+              <path d="M16 8v9l5 3" stroke="#704208" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            의심스러운 부분 찾기
+          </span>
+          <span id="demo-practice-detail">효도지원금 문자를 읽고 네 단계에 걸쳐 직접 답을 골라 봐요.</span>
+          <span className="demo-action" id="demo-practice">5분 훈련 시작하기 {arrow}</span>
+        </button>
+      </div>
+
+      <footer className="demo-footer">
+        <div>Second Look 팀 · 포트폴리오 시연<br />제8회 K-디지털 트레이닝 해커톤 아이디어상</div>
+        <a className="portfolio-demo-repo" href="https://github.com/zln02/gyeotnun" target="_blank" rel="noopener noreferrer">
+          코드·실측 기록 보기 <span aria-hidden="true">↗</span><span className="demo-new-window"> (새 창)</span>
+        </a>
+      </footer>
     </main>
   )
 }

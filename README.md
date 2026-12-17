@@ -1,113 +1,59 @@
-<div align="center">
+# 곁눈 · 의심 문자를 스스로 확인하는 서비스
 
-# 👁️ 의심 문자 확인 AI — 곁눈 <sub>Gyeotnun</sub>
+“지원금을 받으려면 이 앱을 설치하세요.” 이런 문자를 받은 사람이 **요구받은 행동, 기관의 공식 안내, 링크 주소**를 차례로 살펴볼 수 있게 돕습니다.
 
-**판정하지 않습니다. 함께 확인합니다.**
+[**예시 문자로 체험하기**](https://zln02.github.io/gyeotnun/)　·　[43초 소개 영상](https://zln02.github.io/gyeotnun/watch.html)　·　[개인 개발 기록](docs/portfolio/박진영_케이스스터디.md)　·　[로컬 실행](#빠르게-돌려보기)
 
-### 🏅 제8회 K-디지털 트레이닝 해커톤 **아이디어상**
-
-<sub>Second Look · 6인 팀 프로젝트 · 2026</sub>
-
-시니어가 받은 문자·이미지를 스스로 확인하도록 돕는 정보판단 AI 코치
-
-[![브라우저 데모](https://img.shields.io/badge/브라우저_데모-GitHub_Pages-2ea44f?style=flat-square)](https://zln02.github.io/gyeotnun/)
-[![시연 영상](https://img.shields.io/badge/시연_영상-바로_재생-1b3a6b?style=flat-square)](https://zln02.github.io/gyeotnun/watch.html)
-[박진영 케이스 스터디](docs/portfolio/박진영_케이스스터디.md)
-![파이썬](https://img.shields.io/badge/python-3.11-3776ab?style=flat-square)
-![수상](https://img.shields.io/badge/K--디지털%20해커톤-아이디어상-f5a623?style=flat-square)
-
-| 행동 안내 | 경보문 매칭 | 주소 대조 |
-|:---:|:---:|:---:|
-| <img src="docs/img/screen-action.png" width="240"> | <img src="docs/img/screen-alert.png" width="240"> | <img src="docs/img/screen-domain.png" width="240"> |
-| 앱 설치를 요구하는 문자 | 기관이 낸 경보문을 근거로 | 공식 주소와 나란히 |
-
-<sub>세 장 모두 <b>합성 문장</b>으로 찍었습니다. 실제로 받은 문자를 쓰면 마스킹된 화면이라도
-발신번호·링크·금액이 함께 남기 때문입니다. 화면 속 <code>nhis-refund2026.com</code> 은
-실재하지 않는 주소이고, <code>nhis.or.kr</code>·<code>bokjiro.go.kr</code> 은 실제 공식 주소입니다.</sub>
-
-</div>
-
----
+> 서버 운영은 종료했습니다. 공개 시연은 합성 문자에 미리 준비한 답을 보여 줍니다. 실제 문자나 사진을 받지 않으며 검색과 AI 분석을 실행하지 않습니다.
 
 ## 30초 요약
 
-|  |  |
-|---|---|
-| **무엇** | 의심스러운 문자를 공유하면 공식 자료를 찾아 사용자가 직접 확인할 수 있는 질문을 보여 줍니다 |
-| **판단 방식** | 위험 신호와 공식 근거를 함께 제시하고, 최종 판단은 사용자에게 맡깁니다 |
-| **박진영 담당** | 화면과 서버가 주고받는 요청·응답 형식과 처리 경로(API), 데이터베이스, 서버 배포, 평가 설계와 측정 |
-| **팀원 담당** | 근거 검색, 이미지 속 문자 인식, 개인정보 가리기, AI 지시문 작성, 화면 구현 등 |
-| **기간** | 2026년 7~8월 개발 · 포트폴리오 기록 |
-| **결과** | 제8회 K-디지털 트레이닝 해커톤 **아이디어상** |
-| **체험** | [GitHub Pages 포트폴리오 데모](https://zln02.github.io/gyeotnun/) — 합성 사례의 고정 응답, 실제 분석 아님 |
+**Second Look · 6인 팀**　2026년 7~8월 개발 · 제8회 K-디지털 트레이닝 해커톤 아이디어상
 
-<br>
+- **박진영**　화면과 서버가 주고받는 데이터 형식과 처리 과정, 데이터베이스 설계, 서버 배포, 평가 설계와 측정을 맡았습니다.
+- **팀원**　근거 검색, 이미지 속 글자 인식, 개인정보 가리기, AI에 전달할 지시문 작성, 원래 앱의 화면 구현을 맡았습니다. [팀별 담당 보기](#팀)
+
+| [요구한 행동](docs/img/screen-action.png) | [기관의 경보문](docs/img/screen-alert.png) | [공식 주소 대조](docs/img/screen-domain.png) |
+|:---:|:---:|:---:|
+| <img src="docs/img/screen-action.png" width="240" alt="앱 설치를 요구하는 문구를 짚어 주는 화면"> | <img src="docs/img/screen-alert.png" width="240" alt="문자와 관련된 기관의 경보문을 보여 주는 화면"> | <img src="docs/img/screen-domain.png" width="240" alt="문자 속 주소와 공식 주소를 나란히 보여 주는 화면"> |
+
+세 화면은 합성 문자로 촬영했습니다. 시니어 대상 사용성이나 피해 예방 효과는 측정하지 않았습니다.
 
 ## 포트폴리오 안내
 
-**Second Look 6인 팀**이 함께 만든 서비스입니다. 아래 기술 구성과 실험 결과는 팀 프로젝트 전체를 다룹니다.
-
-| 빠르게 볼 내용 | 위치 |
+| 확인할 내용 | 코드와 결과 |
 |---|---|
-| 동작 화면 | [행동 안내](docs/img/screen-action.png) · [경보문 근거](docs/img/screen-alert.png) · [주소 대조](docs/img/screen-domain.png) · [데모 화면](docs/demo/) |
-| 시연 영상 | **[브라우저에서 바로 재생](https://zln02.github.io/gyeotnun/watch.html)** — 43초 한국어 내레이션. 과거 앱 화면 캡처 재구성이며 라이브 조작 녹화 아님 ([제작 방식](#시연-영상에-대하여)) |
-| 영상 원고·재제작 | [내레이션 원고 · 장면표 · 교체 템플릿](docs/portfolio/영상제작_템플릿.md) |
-| 개인 케이스 스터디 | [박진영의 백엔드·배포 설계와 검증 과정](docs/portfolio/박진영_케이스스터디.md) |
-| 박진영 담당 | 백엔드 API·DB·배포·정량 평가 체계. 팀 전체 역할은 [팀](#팀) 참조 |
-| 기술 의사결정과 재현 가능한 수치 | [측정 결과](#측정-결과) · [실험/결정 문서 색인](docs/README.md) |
-| 기획 대비 실제 구현과 미검증 항목 | [구현 범위와 검증 경계](#구현-범위와-검증-경계) |
+| 서버가 응답해도 AI 질문이 나오지 않으면 어떻게 알 수 있을까? | AI가 만든 질문 대신 기본 질문을 제공한 비율을 추적했습니다. 절반을 넘으면 [운영 기록에 경고를 남깁니다](api/routers/dialogue.py#L52-L70). |
+| 어떤 데이터를 남길까? | [개인정보를 가린 뒤 저장하는 과정](api/routers/checks.py#L143-L160)과 [삭제 전 건수 및 백업 복원 검사](api/tools/delete_rows.py#L132-L179)를 정리했습니다. |
+| 처음 보는 문자를 얼마나 구분했을까? | 검색 자료에 넣지 않은 **30건 중 21건**에서 팀 서비스의 판단이 평가 기준과 일치했습니다. [평가 결과표](docs/evaluation/기준선_확대평가셋_2026-08-11.md#L31-L38) |
 
-> **아카이브 읽는 법:** 수치는 표기된 평가셋·날짜에 한정됩니다. 아래 스크린샷은 합성 입력의 실제 화면이고, 60대 사용자를 대상으로 한 효과 검증 결과는 아닙니다. GitHub Pages는 VM을 대체한 **화면 체험용 정적 데모**로, OCR·검색·LLM 호출이나 실제 문자 판별을 하지 않습니다.
+[측정 결과](#측정-결과)　·　[구현 범위와 검증 경계](#구현-범위와-검증-경계)　·　[실험과 결정 기록](docs/README.md)　·　[데모 화면](docs/demo/)
 
 ### 시연 영상에 대하여
 
-▶ **재생: <https://zln02.github.io/gyeotnun/watch.html>** · 42.9초 · 1920×1080 · 한국어 내레이션 + 자막
+[한국어 내레이션과 자막이 있는 영상](https://zln02.github.io/gyeotnun/watch.html)은 당시 앱의 화면 캡처를 이어 만든 것입니다. 예시 문자 입력부터 확인 질문, 공식 근거, 판단과 5분 연습까지 보여 줍니다. 음성은 합성했습니다.
 
-`입력 → 위험 신호와 확인 질문 → 공식 근거 → 사용자 판단 → 5분 연습` 순서로 서비스 흐름을 보여줍니다.
+<details>
+<summary>영상 원본과 제작 방법</summary>
 
-> **저장소 링크로는 재생되지 않습니다.** GitHub 파일 뷰어는 이 크기(4.2MB)의 영상을 표시하지 못하고,
-> `raw.githubusercontent.com` 은 재생이 아니라 내려받기로 응답합니다. 그래서 GitHub Pages 에 함께 올려
-> 재생 페이지를 따로 뒀습니다. 파일 자체는 [`docs/portfolio/`](docs/portfolio/) 에 있고
-> ([mp4](docs/portfolio/gyeotnun-screen-walkthrough.mp4) · [srt](docs/portfolio/gyeotnun-screen-walkthrough.srt)),
-> 클릭하면 내려받기가 됩니다.
+[영상](docs/portfolio/gyeotnun-screen-walkthrough.mp4) · [자막](docs/portfolio/gyeotnun-screen-walkthrough.srt) · [원고와 장면별 제작 방법](docs/portfolio/영상제작_템플릿.md) · [화면 자료](docs/demo/)
 
-| | 내용 |
-|---|---|
-| **만든 방식** | 저장소의 과거 앱 화면 캡처([`docs/demo/`](docs/demo/))를 확대·패닝·전환으로 재구성했습니다. **UI와 글자를 AI로 생성하거나 다시 그리지 않았습니다.** 화면 픽셀은 캡처 원본 그대로입니다 |
-| **음성** | espeak-ng **TTS 합성**입니다. 사람이 녹음한 음성이 아닙니다 |
-| **입력 사례** | 합성 사례입니다. 실제 이용자의 문자나 개인정보가 아닙니다 |
-| **배경음악** | 없음 (저작권이 확실한 음원이 없어 넣지 않았습니다) |
-| **재생성** | [영상 제작 템플릿](docs/portfolio/영상제작_템플릿.md)에 원고·장면표·명령어가 있습니다 |
-
-**정적 데모와의 차이**
-
-| | 시연 영상 | [GitHub Pages 정적 데모](https://zln02.github.io/gyeotnun/) |
-|---|---|---|
-| 주소 | [/watch.html](https://zln02.github.io/gyeotnun/watch.html) | [/](https://zln02.github.io/gyeotnun/) |
-| 성격 | 과거 화면 캡처를 이어 붙인 **영상** | 브라우저에서 눌러 보는 **화면 체험** |
-| 상호작용 | 없음 (재생만) | 있음 (고정 응답) |
-| 서버 호출 | 없음 | 없음 — OCR·검색·LLM 호출 안 함 |
-| 보여주는 것 | 5단계 흐름 전체를 순서대로 | 합성 사례에 대한 고정 응답 |
-
-둘 다 **현재 운영 중인 서버를 호출하지 않습니다.** 서버 VM은 종료했습니다.
-
-**아직 없는 자료** — 없는 파일이나 링크를 만들어 두지 않았습니다.
-
-- **상장 원본**: 미보유. 받는 대로 `docs/portfolio/award/` 에 추가하고 영상 장면을 덧붙입니다 ([절차](docs/portfolio/영상제작_템플릿.md#4-1-상장-원본-현재-없음))
-- **실제 조작 화면 녹화본**: 저장소·원격 브랜치·릴리스에서 찾지 못했습니다. 확보하면 이 재구성본을 덮어쓰지 않고 `gyeotnun-live-recording.mp4` 로 **따로** 추가합니다 ([절차](docs/portfolio/영상제작_템플릿.md#4-2-실제-화면-녹화-현재-없음))
-
----
+</details>
 
 ## 빠르게 돌려보기
 
-**API 키도, GPU도, 무거운 라이브러리도 필요 없습니다.** 패키지 10개만 설치하면 화면 흐름 전체가 동작합니다.
+고정 응답으로 확인하려면 저장소 루트에서 터미널 두 개를 엽니다. 외부 API 키와 GPU는 필요하지 않습니다.
 
 ```bash
 cp .env.example .env                              # 키는 비워 둬도 됩니다
 cd api && pip install -r requirements-mock.txt    # 설치 163MB (torch 없음)
 uvicorn main:app --port 8000
+```
 
-cd ../web && npm install && npm run dev           # http://localhost:5173
+두 번째 터미널에서 화면을 실행합니다.
+
+```bash
+cd web && npm install && npm run dev           # http://localhost:5173
 ```
 
 모든 엔드포인트에 `?mock=1` 을 붙이면 고정 응답을 돌려줍니다.
@@ -149,9 +95,10 @@ pip install -r requirements.txt    # torch · paddle 포함
 
 ---
 
-> ### 📌 코드보다 [`docs/evaluation/`](docs/evaluation/) 을 먼저 봐 주십시오
->
-> 이 프로젝트에서 가장 오래 걸린 일은 기능을 만드는 것이 아니라 **만든 것이 정말 나아졌는지 확인하는 일**이었습니다.
+<details>
+<summary>평가 사례를 늘린 이유와 잘못된 판단을 추적한 과정</summary>
+
+[평가 문서](docs/evaluation/)에 실험의 채택 여부와 정정 이력을 남겼습니다.
 >
 > ```
 > 기각 기록   7건    측정 후 채택하지 않기로 한 실험
@@ -353,6 +300,8 @@ where device_hash = X                             →  262행
 **서버가 모르는 키는 승격될 수 없습니다.**
 
 ---
+
+</details>
 
 ## 작업 원칙
 

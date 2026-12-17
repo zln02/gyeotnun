@@ -20,6 +20,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { getEvidence, TIMEOUT_CODE, CANCELLED_CODE } from '../api.js'
 import { logClick, logError } from '../events.js'
+import { STATIC_DEMO } from '../staticDemo.js'
 import mascotImg from '../assets/checking/mascot.png'
 import checkIcon from '../assets/checking/check.svg'
 
@@ -132,6 +133,17 @@ export default function Checking({ checkId, checkData, submitError, onRetrySubmi
   }
 
   /* -------------------------------------------------------------- 확인 중 */
+  if (STATIC_DEMO) {
+    return (
+      <div className="checking2" role="status" aria-live="polite">
+        <img src={mascotImg} width="80" height="80" alt="" />
+        <h2 className="checking2-title">예시를 여는 중이에요</h2>
+        <p className="checking2-sub">준비된 문자와 확인 질문을 보여 드려요.</p>
+        <button type="button" className="checking2-cancel" onClick={cancel}>그만두기</button>
+      </div>
+    )
+  }
+
   return (
     <div className="checking2" role="status" aria-live="polite">
       <div className="checking2-icon-wrap">

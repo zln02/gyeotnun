@@ -161,7 +161,13 @@ export default function App() {
       )}
 
       {/* 개발/시연 중 어떤 모드인지 항상 보이게 한다 (팀 내부용 표시) */}
-      {USE_MOCK && <div className="mock-flag">{STATIC_DEMO ? '포트폴리오 데모 — 합성 사례·고정 응답, 실제 분석 아님' : '데모 모드 (mock=1) — 고정 응답으로 동작 중'}</div>}
+      {STATIC_DEMO && screen !== 'home' && (
+        <div className="demo-context">
+          <span>예시 체험 · 미리 만든 답변</span>
+          <button type="button" onClick={goHome}>처음으로</button>
+        </div>
+      )}
+      {USE_MOCK && !STATIC_DEMO && <div className="mock-flag">데모 모드 (mock=1) — 고정 응답으로 동작 중</div>}
 
       {screen === 'home' && (
         <Home
