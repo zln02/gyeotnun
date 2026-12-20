@@ -1,0 +1,52 @@
+// This is a reading aid. A missing cue never means that a message is authentic.
+// Match small clauses independently so that a warning does not hide a later request.
+export const MAX = 1500;
+const url = /(?:\b(?:https?|hxxps?):\/\/|www\.|(?:[a-z0-9-]{1,63}\.)+(?:invalid|example|test|com|net|org|kr|co|me|ly|io|app|link|xyz|info|shop|site|online|cc|top|to|click|biz|dev|ai|page|gl)\b)[^\s<>"'‘’]*/iu
+const rules = {
+ secret: /(?:인증(?:번호|코드|문자|숫자|키)|비밀(?:번호|키)|비번|보안(?:카드|코드|번호)|신분증|주민(?:등록)?번호|주민증|면허증|여권|계좌정보|카드(?:번호|정보|사진)|통장사본|otp|cvc|개인정보).{0,21}?(?:입력|회신|전달|보내|보내기|보내달|보내줘|보내세|송부|제출|제공|공유|전송|답장|알려|요청|요구|첨부|적어|기입|촬영|올려|불러|말해|등록|찍어)/iu,
+ app: /(?:원격(?:접속|지원|제어|조종|연결|조작)|화면공유)(?:.{0,16}(?:허용|승인|요청|요구|켜|수락|동의|진행|연결|설치|해주|해달|부탁|하세))|(?:앱|어플|애플리케이션|프로그램|소프트웨어|파일|apk|어플리케이션).{0,16}?(?:설치|다운로드|내려받|깔아)|(?:설치|받아)해.{0,5}?(?:주세|달라)/iu,
+ money: /(?:송금|이체|입금|결제|지불|납부|선납|납입|대납|충전|정산|구매)(?:(?:을|를|해|하|해줄|하여|해줄것을|해달라|부탁|바라|진행|필요|요청|요구|유도|완료해|독촉|해서|하도록|하는|바람|하란|마쳐|해줘|하세요|바랍니다|요망|하라|해야|지시|좀|부터|먼저|바래|해야|촉구))|(?:돈|대금|계좌|비용|수수료|금액|만원|천원|원만|원씩|상품권|현금|잔액|회비|교통비|배송비|보증금|대신|소액).{0,16}?(?:송금|이체|입금|결제|지불|납부|보내|부쳐|빌려|바꿔|넣어|충전|구매|사다)|(?:바로|즉시|당장|지금|까지|안에|오늘|우선|먼저|빨리|급히|대신|긴급).{0,8}?(?:입금|송금|이체|결제|납부)/u,
+ contact: /(?:새(?:로운)?(?:휴대폰|전화|연락처|번호|핸드폰|메신저|계정|채팅|카톡|대화방)|다른(?:전화|번호|연락처|대화|채팅|메신저|앱|계정)|바뀐|변경된|아래(?:의)?(?:전화|번호|연락처)|별도|개인톡|오픈채팅|이번호|메신저|카[카톡]|채팅방|텔레그램|낯선번호|모르는번호|문자속번호|새로알려).{0,24}?(?:전화|연락|통화|문자|답장|회신|옮|이동|추가|말을걸|대화|바꿔|들어|보내|요청|요구|접속|초대|연결|이용)/u,
+ urgent: /(?:지금(?:즉시|바로|당장|만|곧)?|즉시|당장|급히|급하게|곧바로|빨리|서둘|서두르|지체없이|긴급|급해|오늘(?:중|내|안에|까지|만|마감)|금일(?:중|내|까지)|마감임박|곧마감|마감직전|기한임박|남지않|시간이없|(?:\d+|몇|십|오|한|두)(?:분|시간)(?:이?내|안에|밖에|후면|후정지|남았|안으로|이?지나면)|오늘.{1,6}시까지|늦으면|안하면.{0,5}(?:정지|취소|차단|불이익))/u
+}
+const denial= /(?:하지(?:마|않)|하지도마|하지말|말아|금지|불필요|필요없|필요하지않|주의(?:하|바|문|안내|$)|삼가|하지않|안해도|보내지(?:않|마|말)|누르지|열지마|알려주지|해선안|하면안|요청없|요구없|피하세|거절하|응하지|조심하|계시지않|요청한적없|받지않|요청이없|정지되지않|금합니다)/u
+const completed=/(?:확정|승인(?:이)?완료|정상처리|하셨|되었|됐습니다|받았|완료(?:되|했|안내|알림|함|입니다|되었습니다|$)|취소완료|마쳤|발급됐|처리됐|이미끝|종료되|마감되|마감됐|지났|마감했|지난주|어제마감|지급완료|실행내역|배송중|완료된|종료했)/u
+const routine=/(?:안내(?:문|드립|입니다|사항|해요|만|$)|알림|공지|발송|배달|배송|수령|도착|처리결과|내역|결제승인|입금확인|신청확인|예약(?:일|이|을|내용|하신|일정|확인|하셨|시간)|진행됩니다|정기점검|예정|휴무|개최|운영시간|개관|일정|변경되|안전수칙|예방|출금|승인되|접수되|이용해주셔서|정상적으로|발급|잔액|행사가|예방수칙|입니다$)/u
+const request=/(?:해주|해달|하라|보내|해줘|하십|해보|하세요|바랍니다|요청|재촉|요구|신청하|접속|눌러|누르|클릭|열어|입력|수정해|확인해|방문해|부탁|해야|응답|답해|마쳐|회신|갱신|행동을|통화해|연락해|접속해|서둘|지시|재촉|한정|제한|압박|재등록|유도)/u
+export function assess(raw){
+ const normalized=raw.normalize('NFKC').replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/gu,'').toLowerCase()
+ const found=new Set()
+ const web=normalized.match(url)
+ if(web) found.add('link')
+ const cleaned=normalized.replace(new RegExp(url,'gu'+'i'),' 웹주소 ')
+ const slices=cleaned.split(/[\n.!?。;·•]|(?:하지만|말고|그런데|다만|대신에)/u).map(s=>s.replace(/[\s“”'"‘’…:()\[\]·_-]/gu,'')).filter(Boolean)
+ let action=false,notice=false
+ for(const s of slices){
+   const no=denial.test(s),done=completed.test(s),wants=request.test(s)
+   if(no||done||routine.test(s))notice=true
+   if(no)continue
+   if(wants)action=true
+   for(const [id,rx] of Object.entries(rules)){
+     if(!rx.test(s)) continue
+     if(done&&!wants)continue
+     if(id==='urgent'&&!wants&&routine.test(s)&&!/(마감임박|긴급|재촉|압박)/u.test(s))continue
+     if(id==='money'&&/(?:영수증|입금자명|완료내역|결제일|결제금액|입금내역|결제내역|송금내역|결제취소|입금예정|입금완료|처리내역|승인내역)/u.test(s)&&!wants)continue
+     found.add(id)
+   }
+ }
+ const priority=['secret','app','money','contact','link','urgent']
+ const signals=priority.filter(x=>found.has(x))
+ const hasAction=signals.some(s=>!['link','urgent'].includes(s))
+ const context=hasAction||action?'request':notice?'routine':'unclear'
+ return {signals,context,topic:signals[0]??context}
+}
+export function validInput(text){
+ if(!text.trim())return '문자를 입력하거나 아래 예시를 선택해 주세요.'
+ if(text.length>MAX)return '문자가 너무 길어요. 필요한 부분만 1,500자 이내로 입력해 주세요.'
+ if(!/[\p{L}\p{N}]/u.test(text))return '읽을 수 있는 글자가 없어요. 원문과 대조해 주세요.'
+ return ''
+}
+// Never render user-controlled URLs as anchors. Redact identifiers in the review only.
+export function excerpt(text) {
+ return text.replace(/[\u202A-\u202E\u2066-\u2069]/gu,'').replace(/\S+@\S+\.\S+/g,'[이메일]').replace(new RegExp(url,'giu'),'[웹 주소]').replace(/(?:\d[\s\-().]*){4,}/g,'[숫자] ').replace(/https?:\/\//gi,'[주소] ')
+}

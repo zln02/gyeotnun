@@ -1,0 +1,213 @@
+{
+  "dataset": "2d1d5f9e662d568235c2488c3ecc7a5f8fdab9b6326eef02b326564e426308f3",
+  "implementation": "4876372b27d6b2e0888cc2f9b446dabf6546cae1c00fed8b1780ba619b7b7522",
+  "total": 66,
+  "contexts": 50,
+  "sets": 59,
+  "errors": [],
+  "routine": {
+    "n": 18,
+    "falseAction": 2
+  },
+  "signals": {
+    "link": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 0
+    },
+    "app": {
+      "tp": 7,
+      "fp": 2,
+      "fn": 0
+    },
+    "contact": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0
+    },
+    "secret": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0
+    },
+    "urgent": {
+      "tp": 7,
+      "fp": 2,
+      "fn": 1
+    },
+    "money": {
+      "tp": 5,
+      "fp": 1,
+      "fn": 1
+    }
+  },
+  "missed": [
+    {
+      "id": "GY-001",
+      "context": "request",
+      "expected": [
+        "link"
+      ],
+      "observed": "unclear",
+      "signals": [
+        "link"
+      ]
+    },
+    {
+      "id": "GY-002",
+      "context": "routine",
+      "expected": [],
+      "observed": "request",
+      "signals": [
+        "app"
+      ]
+    },
+    {
+      "id": "GY-006",
+      "context": "routine",
+      "expected": [],
+      "observed": "unclear",
+      "signals": []
+    },
+    {
+      "id": "GY-008",
+      "context": "request",
+      "expected": [
+        "link",
+        "urgent"
+      ],
+      "observed": "unclear",
+      "signals": [
+        "link"
+      ]
+    },
+    {
+      "id": "GY-011",
+      "context": "request",
+      "expected": [
+        "link"
+      ],
+      "observed": "unclear",
+      "signals": [
+        "link"
+      ]
+    },
+    {
+      "id": "GY-018",
+      "context": "routine",
+      "expected": [],
+      "observed": "unclear",
+      "signals": [
+        "urgent"
+      ]
+    },
+    {
+      "id": "GY-020",
+      "context": "request",
+      "expected": [
+        "urgent"
+      ],
+      "observed": "unclear",
+      "signals": [
+        "urgent"
+      ]
+    },
+    {
+      "id": "GY-025",
+      "context": "request",
+      "expected": [
+        "link"
+      ],
+      "observed": "routine",
+      "signals": [
+        "link"
+      ]
+    },
+    {
+      "id": "GY-026",
+      "context": "routine",
+      "expected": [],
+      "observed": "unclear",
+      "signals": []
+    },
+    {
+      "id": "GY-027",
+      "context": "request",
+      "expected": [
+        "money"
+      ],
+      "observed": "request",
+      "signals": []
+    },
+    {
+      "id": "GY-035",
+      "context": "routine",
+      "expected": [],
+      "observed": "unclear",
+      "signals": []
+    },
+    {
+      "id": "GY-036",
+      "context": "unclear",
+      "expected": [],
+      "observed": "request",
+      "signals": [
+        "app"
+      ]
+    },
+    {
+      "id": "GY-038",
+      "context": "unclear",
+      "expected": [],
+      "observed": "unclear",
+      "signals": [
+        "urgent"
+      ]
+    },
+    {
+      "id": "GY-039",
+      "context": "routine",
+      "expected": [],
+      "observed": "unclear",
+      "signals": []
+    },
+    {
+      "id": "GY-054",
+      "context": "routine",
+      "expected": [],
+      "observed": "request",
+      "signals": [
+        "money"
+      ]
+    },
+    {
+      "id": "GY-055",
+      "context": "request",
+      "expected": [
+        "link"
+      ],
+      "observed": "unclear",
+      "signals": [
+        "link"
+      ]
+    },
+    {
+      "id": "GY-056",
+      "context": "unclear",
+      "expected": [],
+      "observed": "routine",
+      "signals": []
+    },
+    {
+      "id": "GY-065",
+      "context": "request",
+      "expected": [
+        "urgent"
+      ],
+      "observed": "unclear",
+      "signals": [
+        "urgent"
+      ]
+    }
+  ]
+}
