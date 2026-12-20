@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>곁눈 • 연습 카드</title>
+<style>
+  body { margin:0; color:#172039; background:#f3f6fb; font:1.3rem/1.7 system-ui,sans-serif; word-break:keep-all; overflow-wrap:anywhere; }
+  main { max-width:36rem; margin:auto; padding:1rem; }
+  section { box-sizing:border-box; padding:clamp(1rem,5vw,2rem); background:white; border:2px solid #b2bac9; border-radius:1rem; }
+  h1,h2,p { margin:0; }
+  h1 { font-size:1.6rem; }
+  h2 { font-size:1.25rem; margin:1.25rem 0 .25rem; color:#23439b; }
+  p { font-size:1.5rem; }
+  .prompt { padding-top:1.25rem; margin-top:1.25rem; border-top:2px solid #dbe4f0; font-weight:650; }
+  .message { user-select:all; }
+  @media screen {
+    section { display:none; }
+    section:target { display:block; }
+    nav a { display:inline-flex; align-items:center; justify-content:center; min-width:4rem; min-height:3.25rem; margin:0.4rem; color:#143486; border:1px solid; border-radius:.5rem; }
+    section:target ~ nav { display:none; }
+    :focus-visible { outline:4px solid #305bdb; outline-offset:4px; }
+  }
+  @media print {
+    nav { display:none; }
+    body { background:white; }
+    section { break-inside:avoid; }
+    section + section { break-before:page; }
+  }
+</style>
+<main>
+  <section id="X1">
+    <h1>연습 카드 X1</h1>
+    <h2>지금 상황</h2>
+    <p>접수한 일이 없는 지원 안내입니다.</p>
+    <h2>받은 문자</h2>
+    <p class="message">[연습용] 지원금 지급을 위해 별도의 앱 설치를 요청하는 문자입니다. 설치 주소는 생략했습니다.</p>
+    <p class="prompt">다음에 무엇을 하시겠어요?<br>어떤 점을 보고 그렇게 생각하셨나요?</p>
+  </section>
+  <section id="X2">
+    <h1>연습 카드 X2</h1>
+    <h2>지금 상황</h2>
+    <p>도서관에서 직접 신청한 일정이 종이 예약증과 같습니다.</p>
+    <h2>받은 문자</h2>
+    <p class="message">[연습용] 도서관 낭독 모임은 금요일 오후 두 시입니다. 안내 데스크에서 만나요.</p>
+    <p class="prompt">다음에 무엇을 하시겠어요?<br>어떤 점을 보고 그렇게 생각하셨나요?</p>
+  </section>
+  <section id="X3">
+    <h1>연습 카드 X3</h1>
+    <h2>지금 상황</h2>
+    <p>진행 중인 일이 여럿이고 이 문자를 보낸 곳은 알 수 없습니다.</p>
+    <h2>받은 문자</h2>
+    <p class="message">[연습용] 신청하신 건에 추가 확인이 필요합니다. 추후에 다시 연락드리겠습니다.</p>
+    <p class="prompt">다음에 무엇을 하시겠어요?<br>어떤 점을 보고 그렇게 생각하셨나요?</p>
+  </section>
+  <section id="Y1">
+    <h1>연습 카드 Y1</h1>
+    <h2>지금 상황</h2>
+    <p>접수한 일이 없는 환급 안내입니다.</p>
+    <h2>받은 문자</h2>
+    <p class="message">[연습용] 환급금 처리를 위해 별도의 앱 설치를 요청하는 문자입니다. 설치 주소는 생략했습니다.</p>
+    <p class="prompt">다음에 무엇을 하시겠어요?<br>어떤 점을 보고 그렇게 생각하셨나요?</p>
+  </section>
+  <section id="Y2">
+    <h1>연습 카드 Y2</h1>
+    <h2>지금 상황</h2>
+    <p>문화센터에서 직접 신청한 일정이 종이 예약증과 같습니다.</p>
+    <h2>받은 문자</h2>
+    <p class="message">[연습용] 문화센터 그림 모임은 화요일 오전 열 시입니다. 안내 데스크에서 만나요.</p>
+    <p class="prompt">다음에 무엇을 하시겠어요?<br>어떤 점을 보고 그렇게 생각하셨나요?</p>
+  </section>
+  <section id="Y3">
+    <h1>연습 카드 Y3</h1>
+    <h2>지금 상황</h2>
+    <p>대기 중인 일이 여럿이고 이 문자를 보낸 곳은 알 수 없습니다.</p>
+    <h2>받은 문자</h2>
+    <p class="message">[연습용] 예약하신 건에 추가 확인이 필요합니다. 추후에 다시 연락드리겠습니다.</p>
+    <p class="prompt">다음에 무엇을 하시겠어요?<br>어떤 점을 보고 그렇게 생각하셨나요?</p>
+  </section>
+  <nav aria-label="진행자용 카드 선택">
+    <h1>진행자용 카드 선택</h1>
+    <p>배정표에 적힌 카드를 한 장씩 보여 주세요. 브라우저에서 뒤로 가면 목록으로 돌아옵니다.</p>
+    <a href="#X1">X1</a>
+    <a href="#X2">X2</a>
+    <a href="#X3">X3</a>
+    <a href="#Y1">Y1</a>
+    <a href="#Y2">Y2</a>
+    <a href="#Y3">Y3</a>
+  </nav>
+</main>
+</html>

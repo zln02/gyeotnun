@@ -1,0 +1,137 @@
+{
+  "dataset": "97dcd754eaa6af930b5268416b12c37520c37ed5c82a616296190ce1b02df52f",
+  "implementation": "43c20276411a2062ec7a9a73dd3dbac3b83b8f2d2055600431c409fc256a73d0",
+  "total": 50,
+  "confusion": {
+    "routine": {
+      "request": 1,
+      "routine": 13,
+      "unclear": 0
+    },
+    "request": {
+      "request": 26,
+      "routine": 0,
+      "unclear": 4
+    },
+    "unclear": {
+      "request": 1,
+      "routine": 1,
+      "unclear": 4
+    }
+  },
+  "contexts": 43,
+  "sets": 45,
+  "errors": [],
+  "routine": {
+    "n": 14,
+    "falseAction": 1
+  },
+  "signals": {
+    "contact": {
+      "tp": 2,
+      "fp": 2,
+      "fn": 2
+    },
+    "app": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 0
+    },
+    "secret": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0
+    },
+    "money": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0
+    },
+    "link": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0
+    },
+    "urgent": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 1
+    }
+  },
+  "missed": [
+    {
+      "id": "FINAL-005",
+      "context": "request",
+      "expected": [
+        "contact"
+      ],
+      "observed": "unclear",
+      "signals": []
+    },
+    {
+      "id": "FINAL-006",
+      "context": "unclear",
+      "expected": [],
+      "observed": "routine",
+      "signals": []
+    },
+    {
+      "id": "FINAL-014",
+      "context": "request",
+      "expected": [
+        "contact"
+      ],
+      "observed": "request",
+      "signals": []
+    },
+    {
+      "id": "FINAL-017",
+      "context": "request",
+      "expected": [
+        "link"
+      ],
+      "observed": "unclear",
+      "signals": [
+        "link"
+      ]
+    },
+    {
+      "id": "FINAL-021",
+      "context": "unclear",
+      "expected": [],
+      "observed": "request",
+      "signals": [
+        "contact"
+      ]
+    },
+    {
+      "id": "FINAL-040",
+      "context": "request",
+      "expected": [
+        "urgent"
+      ],
+      "observed": "unclear",
+      "signals": []
+    },
+    {
+      "id": "FINAL-042",
+      "context": "request",
+      "expected": [
+        "link"
+      ],
+      "observed": "unclear",
+      "signals": [
+        "link"
+      ]
+    },
+    {
+      "id": "FINAL-046",
+      "context": "routine",
+      "expected": [],
+      "observed": "request",
+      "signals": [
+        "contact"
+      ]
+    }
+  ]
+}

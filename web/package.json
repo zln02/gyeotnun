@@ -8,11 +8,28 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview --port 5173",
-    "test:demo": "node --test src/staticDemo.test.mjs"
+    "test:ui": "node scripts/check-reader.mjs",
+    "test:demo": "npm test",
+    "predev": "node scripts/prepare-ocr.mjs",
+    "postbuild": "node scripts/prepare-pwa.mjs",
+    "prebuild": "node scripts/prepare-ocr.mjs",
+    "build:local": "VITE_STATIC_DEMO=1 npm run build && node scripts/legacy-media.mjs",
+    "dev:local": "VITE_STATIC_DEMO=1 npm run dev -- --host 127.0.0.1",
+    "test": "node --test src/*.test.mjs",
+    "evaluate": "node eval/score.mjs",
+    "evaluate:final": "node eval/score.mjs --final",
+    "evaluate:application": "node eval/score.mjs --application",
+    "evaluate:holdout": "node eval/score.mjs --holdout",
+    "preview:local": "node scripts/preview-local.mjs"
   },
   "dependencies": {
+    "@tesseract.js-data/eng": "1.0.0",
+    "@tesseract.js-data/kor": "1.0.0",
+    "lucide-react": "1.94.0",
+    "pretendard": "1.3.9",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "tesseract.js": "7.0.0"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",

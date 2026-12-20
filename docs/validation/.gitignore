@@ -1,0 +1,6 @@
+# Local observations belong outside the repository.
+*.csv
+*.tsv
+*.xlsx
+*.numbers
+!template.csv

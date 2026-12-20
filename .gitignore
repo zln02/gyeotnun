@@ -92,3 +92,6 @@ deploy/live_backups/
 #   저작권 전부를 기관이 보유하지 않은 자료가 섞여 있을 수 있다(금융위 저작권정책 3항).
 #   사람이 검수하는 분류표(CSV)만 올린다.
 corpus/collect/*.jsonl
+
+# Generated local OCR model and worker files
+web/public/ocr/
