@@ -1,0 +1,15 @@
+Gyeotnun OCR · Tesseract.js v7
+tesseract.js 7.0.0 · Apache-2.0 · https://github.com/naptha/tesseract.js
+tesseract.js-core 7.0.0 · Apache-2.0 · https://github.com/naptha/tesseract.js-core
+kor + eng traineddata 4.0.0_best_int · https://github.com/naptha/tessdata · Apache-2.0
+@tesseract.js-data/{kor,eng} 1.0.0 · npm metadata MIT · only the compressed data are copied.
+See licenses/tesseract.js-core.txt for Apache-2.0 and worker.min.js.LICENSE.txt for bundle notices.
+buffer · https://github.com/feross/buffer/blob/master/LICENSE
+base64-js · https://github.com/beatgammit/base64-js/blob/master/LICENSE
+ieee754 · https://github.com/feross/ieee754/blob/master/LICENSE
+regenerator-runtime · licenses/regenerator-runtime.txt
+wasm-feature-detect · licenses/wasm-feature-detect.txt
+idb-keyval · licenses/idb-keyval.txt
+bmp-js · licenses/bmp-js.txt
+is-url · licenses/is-url.txt
+zlibjs · licenses/zlibjs.txt

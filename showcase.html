@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>곁눈 | 문자 한 통을 확인하는 과정</title>
+    <link rel="icon" href="eyes.svg" />
+    <style>@font-face{font-family:GN;src:url("assets/PretendardVariable-CJuje-Rk.woff2") format("woff2");font-weight:100 950;font-display:swap}</style>
+    <link rel="stylesheet" href="showcase.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="./" class="logo"><img alt="" width="38" height="38" src="eyes.svg" />곁눈</a>
+        <div><a href="#test">검증 결과</a><a href="https://github.com/zln02/gyeotnun">GitHub ↗</a></div>
+      </nav>
+    </header>
+    <main>
+      <section class="stage">
+        <div class="intro">
+          <p class="label"><span></span>문자 확인 도우미</p>
+          <h1>문자 한 통,<br /><em>누르기 전에</em> 곁눈.</h1>
+          <p class="lead">
+            택배 주소를 바꿔 달라는 문자가 왔어요.<br />어떤 말에 주의하고 어디서 확인해야 할까요?
+          </p>
+          <a href="./" class="cta">내 문자 확인하기 <span aria-hidden="true">→</span></a>
+          <p class="privacy">가입 없이 내 기기에서 처리해요.</p>
+        </div>
+        <figure>
+          <div class="orbit" aria-hidden="true">
+            <svg viewBox="0 0 500 600">
+              <path
+                d="M77 416C-40 325 24 153 62 200C97 241 10 233 47 165S316 30 405 108S507 387 428 438"
+                fill="none"
+                stroke="#75bda9"
+                stroke-dasharray="5 8"
+                stroke-width="2"
+              />
+              <path d="M431 70q1 25 23 26-22 2-23 26-2-24-24-26 22-1 24-26" fill="#007556" />
+              <path d="M59 445q1 19 18 20-17 1-18 20-1-19-18-20 17-1 18-20" fill="#f3ac30" />
+            </svg>
+          </div>
+          <div class="phone">
+            <img
+              src="flow-home.png"
+              width="390"
+              height="844"
+              alt="받은 글을 붙여넣거나 사진에서 읽는 첫 화면"
+              id="preview"
+            />
+          </div>
+          <figcaption>합성 문자를 사용한 실제 화면</figcaption>
+        </figure>
+        <div class="steps">
+          <div class="controls" role="group" aria-label="볼 화면 선택">
+            <button type="button" aria-pressed="true">입력</button>
+            <button type="button" aria-pressed="false">단서</button>
+            <button type="button" aria-pressed="false">행동</button>
+            <button type="button" aria-pressed="false">연습</button>
+          </div>
+          <p id="caption" aria-live="polite">
+            복사한 문자를 붙여넣거나, 화면 사진에서 글자를 읽고 잘못 읽힌 곳을 직접 고칠 수 있어요.
+          </p>
+        </div>
+      </section>
+      <section class="detail" id="test">
+        <p class="label"><span></span>검증 기록</p>
+        <h2>어떤 표현을 놓쳤을까요?</h2>
+        <p>
+          문자의 진위는 판단하지 않습니다. 합성 문장에 담긴 단서가 예상한 종류와 모두 맞았을 때만 한
+          건으로 셌습니다.
+        </p>
+        <div class="data">
+          <div>
+            <h3>혼합 문장 첫 검사</h3>
+            <strong>38 <small>/ 42건</small></strong>
+            <p>앱 설치를 요청한 문장 5건 중 2건을 놓쳤습니다.</p>
+          </div>
+          <div>
+            <h3>앱 설치·제어 집중 검사</h3>
+            <strong>24 <small>/ 30건</small></strong>
+            <p>표현을 더 반영한 뒤에도 요청 4건을 놓치고 2건을 잘못 짚었습니다.</p>
+          </div>
+          <div>
+            <h3>새 문장으로 다시 검사</h3>
+            <strong>45 <small>/ 50건</small></strong>
+            <p>연락처 변경 요청을 2건 놓치고 2건을 잘못 짚었습니다. 행동을 재촉한 1건도 놓쳤습니다.</p>
+          </div>
+        </div>
+        <p>
+          서로 다른 과제와 코드 버전을 사용했습니다. 수치끼리 직접 비교할 수 없습니다. 실제 이용자가 더
+          나은 행동을 선택했는지는 아직 측정하지 않았습니다.
+        </p>
+        <div class="links">
+          <a href="https://github.com/zln02/gyeotnun/tree/main/web/eval">검사 자료와 오류 내역 ↗</a
+          ><a href="https://github.com/zln02/gyeotnun/tree/main/docs/validation">사용자 검증 계획 ↗</a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div>
+        <p>기존 팀 프로젝트 Second Look에서 출발한 후속 웹앱입니다.</p>
+        <a href="./?legacy=1">기존 팀 예시 보기 →</a>
+      </div>
+    </footer>
+    <script src="showcase.js"></script>
+  </body>
+</html>
