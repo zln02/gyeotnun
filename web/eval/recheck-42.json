@@ -1,0 +1,62 @@
+{
+  "dataset": "fa6fa79e82ebfbdadd11f06a194e81fd2355c1b248368fdbf5b099f296560c8d",
+  "implementation": "2e1011715bf9fed86d769d448f8a2e1010ab6c02b268d93d10f182405b0a0973",
+  "total": 42,
+  "confusion": {
+    "routine": {
+      "request": 0,
+      "routine": 13,
+      "unclear": 0
+    },
+    "request": {
+      "request": 21,
+      "routine": 0,
+      "unclear": 0
+    },
+    "unclear": {
+      "request": 0,
+      "routine": 0,
+      "unclear": 8
+    }
+  },
+  "contexts": 42,
+  "sets": 42,
+  "errors": [],
+  "routine": {
+    "n": 13,
+    "falseAction": 0
+  },
+  "signals": {
+    "money": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0
+    },
+    "link": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0
+    },
+    "secret": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0
+    },
+    "contact": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0
+    },
+    "urgent": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0
+    },
+    "app": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "missed": []
+}

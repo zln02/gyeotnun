@@ -1,0 +1,106 @@
+{
+  "dataset": "5c479707b7cc0860af00bf5d33ac88ab29402cfd9535d4bf4d5032012395fce1",
+  "implementation": "2e1011715bf9fed86d769d448f8a2e1010ab6c02b268d93d10f182405b0a0973",
+  "total": 30,
+  "confusion": {
+    "routine": {
+      "request": 2,
+      "routine": 7,
+      "unclear": 2
+    },
+    "request": {
+      "request": 14,
+      "routine": 1,
+      "unclear": 0
+    },
+    "unclear": {
+      "request": 0,
+      "routine": 0,
+      "unclear": 4
+    }
+  },
+  "contexts": 25,
+  "sets": 24,
+  "errors": [],
+  "routine": {
+    "n": 11,
+    "falseAction": 2
+  },
+  "signals": {
+    "app": {
+      "tp": 11,
+      "fp": 2,
+      "fn": 4
+    }
+  },
+  "missed": [
+    {
+      "id": "APP-003",
+      "context": "routine",
+      "expected": [],
+      "observed": "unclear",
+      "signals": []
+    },
+    {
+      "id": "APP-005",
+      "context": "request",
+      "expected": [
+        "app"
+      ],
+      "observed": "routine",
+      "signals": []
+    },
+    {
+      "id": "APP-006",
+      "context": "routine",
+      "expected": [],
+      "observed": "unclear",
+      "signals": []
+    },
+    {
+      "id": "APP-009",
+      "context": "request",
+      "expected": [
+        "app"
+      ],
+      "observed": "request",
+      "signals": []
+    },
+    {
+      "id": "APP-010",
+      "context": "request",
+      "expected": [
+        "app"
+      ],
+      "observed": "request",
+      "signals": []
+    },
+    {
+      "id": "APP-012",
+      "context": "routine",
+      "expected": [],
+      "observed": "request",
+      "signals": [
+        "app"
+      ]
+    },
+    {
+      "id": "APP-020",
+      "context": "request",
+      "expected": [
+        "app"
+      ],
+      "observed": "request",
+      "signals": []
+    },
+    {
+      "id": "APP-023",
+      "context": "routine",
+      "expected": [],
+      "observed": "request",
+      "signals": [
+        "app"
+      ]
+    }
+  ]
+}

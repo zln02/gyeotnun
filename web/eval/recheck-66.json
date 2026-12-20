@@ -1,0 +1,70 @@
+{
+  "dataset": "2d1d5f9e662d568235c2488c3ecc7a5f8fdab9b6326eef02b326564e426308f3",
+  "implementation": "2e1011715bf9fed86d769d448f8a2e1010ab6c02b268d93d10f182405b0a0973",
+  "total": 66,
+  "confusion": {
+    "request": {
+      "request": 36,
+      "routine": 0,
+      "unclear": 0
+    },
+    "routine": {
+      "request": 0,
+      "routine": 18,
+      "unclear": 0
+    },
+    "unclear": {
+      "request": 0,
+      "routine": 1,
+      "unclear": 11
+    }
+  },
+  "contexts": 65,
+  "sets": 66,
+  "errors": [],
+  "routine": {
+    "n": 18,
+    "falseAction": 0
+  },
+  "signals": {
+    "link": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 0
+    },
+    "contact": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0
+    },
+    "secret": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0
+    },
+    "urgent": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0
+    },
+    "app": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0
+    },
+    "money": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "missed": [
+    {
+      "id": "GY-056",
+      "context": "unclear",
+      "expected": [],
+      "observed": "routine",
+      "signals": []
+    }
+  ]
+}

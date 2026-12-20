@@ -2,7 +2,11 @@ import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { assess } from "../src/signals.js";
 const file = (name) => readFileSync(new URL(name, import.meta.url));
-const sample = process.argv.includes("--holdout") ? "holdout" : "cases";
+const sample = process.argv.includes("--application")
+  ? "application"
+  : process.argv.includes("--holdout")
+    ? "holdout"
+    : "cases";
 const data = file(sample + ".json");
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 if (
