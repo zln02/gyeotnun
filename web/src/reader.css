@@ -1584,3 +1584,36 @@ mark {
     font-size: 1.28em;
   }
 }
+
+.compare {
+  margin: 0 0 15px;
+}
+.compare .line {
+  gap: 4px 12px;
+}
+.compare b {
+  margin-right: auto;
+}
+.compare .note {
+  margin-top: 10px;
+  color: var(--body);
+}
+.previewCrop {
+  max-height: min(34svh, 340px);
+  overflow: auto;
+  background: var(--low);
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+.previewCrop img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+}
+.previewCrop .double {
+  width: 200%;
+}
+.compose {
+  scroll-margin-top: 12px;
+}

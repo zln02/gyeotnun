@@ -59,7 +59,7 @@ function checkSize(width, height) {
 }
 
 // Decode in the browser, discard EXIF, flatten transparency and cap the canvas.
-async function pixels(file, check) {
+async function pixels(file, check, onPreview) {
   const bytes = await file.arrayBuffer()
   check()
   checkSize(...dimensions(bytes, file.type))
@@ -69,15 +69,18 @@ async function pixels(file, check) {
     check()
     const { width, height } = image
     checkSize(width, height)
-    const scale = Math.min(1, 2600 / Math.max(width, height), Math.sqrt(4_000_000 / (width * height)))
+    const scale = Math.min(Math.max(width,height)<=1200 ? 2 : 1, 2600 / Math.max(width, height), Math.sqrt(4_000_000 / (width * height)))
     canvas.width = Math.max(1, Math.round(width * scale))
     canvas.height = Math.max(1, Math.round(height * scale))
     const context = canvas.getContext('2d', { alpha: false })
     context.fillStyle = '#fff'
     context.fillRect(0, 0, canvas.width, canvas.height)
+    context.imageSmoothingEnabled = true
+    context.imageSmoothingQuality = 'high'
     context.drawImage(image, 0, 0, canvas.width, canvas.height)
     const png = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'))
     check()
+    if (onPreview) onPreview(png)
     return new Uint8Array(await png.arrayBuffer())
   } finally {
     image.close()
@@ -135,7 +138,7 @@ function recognize(worker, root, image, progress) {
   })
 }
 
-export async function readPhoto(file, { signal, onProgress } = {}) {
+export async function readPhoto(file, { signal, onProgress, onPreview } = {}) {
   if (signal?.aborted) throw cancelled()
   if (!(file instanceof Blob) || !TYPES.includes(file.type) || file.size < 24) {
     throw new Error(BAD_FILE)
@@ -170,7 +173,7 @@ export async function readPhoto(file, { signal, onProgress } = {}) {
     timer = setTimeout(() => reject(new PhotoError('사진을 읽는 데 너무 오래 걸려요. 직접 입력해 주세요.')), 90_000)
   })
   try {
-    const image = await Promise.race([pixels(file, check), interrupt])
+    const image = await Promise.race([pixels(file, check, onPreview), interrupt])
     check()
     try {
       worker = new Worker(root + '/worker.min.js')

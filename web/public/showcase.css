@@ -385,3 +385,7 @@ footer {
     gap: 9px;
   }
 }
+
+.detail .photo-note {
+  margin-top: 14px;
+}

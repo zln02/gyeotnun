@@ -200,11 +200,42 @@ function Steps({ at }) {
     </ol>
   );
 }
+function PhotoCompare({ blob, clear }) {
+  const ref = useRef();
+  const [zoom, setZoom] = useState(false);
+  useEffect(() => {
+    const url = URL.createObjectURL(blob);
+    const el = ref.current;
+    el.src = url;
+    return () => {
+      el.removeAttribute("src");
+      URL.revokeObjectURL(url);
+    };
+  }, [blob]);
+  return (
+    <div className="compare">
+      <div className="line">
+        <b>선택한 사진</b>
+        <button type="button" className="link" aria-pressed={zoom} onClick={() => setZoom(!zoom)}>
+          {zoom ? "사진 줄이기" : "사진 확대"}
+        </button>
+        <button className="link" type="button" onClick={clear}>
+          사진 닫기
+        </button>
+      </div>
+      <div className="previewCrop" tabIndex={0} role="region" aria-label="선택한 사진 보기">
+        <img ref={ref} className={zoom ? "double" : ""} alt="직접 고른 문자 사진" />
+      </div>
+      <p className="note">글자가 빠지거나 달라질 수 있어요. 사진과 대조해 아래 글을 고쳐 주세요.</p>
+    </div>
+  );
+}
 function Home({ draft, setDraft, run, privacy }) {
   const text = useRef(),
     file = useRef(),
     task = useRef(),
     version = useRef(0);
+  const [preview, showPhoto] = useState(null);
   const [progress, loading] = useState(null),
     [message, feedback] = useState(""),
     [error, complain] = useState("");
@@ -224,6 +255,7 @@ function Home({ draft, setDraft, run, privacy }) {
   );
   function edit(value, kind = "text", msg = "") {
     cancel();
+    if (kind !== "photo" || !value) showPhoto(null);
     setDraft({ value, kind });
     feedback(msg);
     complain("");
@@ -252,11 +284,20 @@ function Home({ draft, setDraft, run, privacy }) {
     try {
       const { readPhoto } = await import("./photo.js");
       if (controller.signal.aborted) return;
-      const value = await readPhoto(image, { signal: controller.signal, onProgress: loading });
+      let decoded;
+      const value = await readPhoto(image, {
+        signal: controller.signal,
+        onProgress: loading,
+        onPreview: (png) => {
+          decoded = png;
+        },
+      });
       if (controller.signal.aborted) return;
       if (!value.trim()) throw new Error("글자가 보이도록 사진을 잘라 다시 선택해 주세요.");
-      edit(value, "photo", "사진과 비교해 틀린 글자를 고친 뒤 확인하세요.");
-      text.current?.focus();
+      edit(value, "photo", "사진에서 글자를 읽었어요. 확인 후 진행하세요.");
+      showPhoto(decoded);
+      text.current?.focus({ preventScroll: true });
+      text.current?.closest("form")?.scrollIntoView({ block: "start" });
     } catch (e) {
       if (!controller.signal.aborted) {
         cancel();
@@ -315,6 +356,7 @@ function Home({ draft, setDraft, run, privacy }) {
             {draft.value.length.toLocaleString("ko-KR")} / 1,500
           </span>
         </div>
+        {preview && <PhotoCompare blob={preview} clear={() => showPhoto(null)} />}
         <textarea
           ref={text}
           id="sms"
@@ -328,9 +370,7 @@ function Home({ draft, setDraft, run, privacy }) {
           autoCapitalize="off"
           placeholder="받은 문자를 여기에 붙여넣으세요."
           value={draft.value}
-          onChange={(e) =>
-            edit(e.target.value, e.target.value && draft.kind === "example" ? "example" : "text")
-          }
+          onChange={(e) => edit(e.target.value, e.target.value ? draft.kind : "text")}
         />
         <div id="input-help">
           {busy && (

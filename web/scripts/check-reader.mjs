@@ -1,7 +1,7 @@
 import { createRequire } from "node:module";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || "playwright");
 const hosted = process.argv.includes("--published");
@@ -271,6 +271,61 @@ try {
     );
     if (overflow.length || tiny.size) process.exitCode = 1;
   }
+  if (process.argv.includes("--photos")) {
+    await go();
+    const sentences = [
+      "도서관 예약이 완료되었습니다.",
+      "가상 문자입니다. 새 번호로 연락해 주세요.",
+      "연습용 앱 설치를 요청합니다.",
+      "택배 안내 https://parcel.invalid",
+    ];
+    const variants = [
+      [42, "#fff", "#101515"],
+      [24, "#ffec76", "#1e2225"],
+      [20, "#22262b", "#fdfdfd"],
+    ];
+    const normalize = (s) => s.normalize("NFC").replace(/\s/g, "");
+    const results = [];
+    const choose = page.locator("input[type=file]");
+    for (const sentence of sentences)
+      for (const [size, bg, fg] of variants) {
+        const encoded = await page.evaluate(
+          ([str, size, bg, fg]) => {
+            let c = document.createElement("canvas"),
+              ctx = c.getContext("2d");
+            ctx.font = "500 " + size + "px GN";
+            c.width = Math.ceil(ctx.measureText(str).width + 2 * size);
+            c.height = 3 * size;
+            ctx.font = "500 " + size + "px GN";
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, c.width, c.height);
+            ctx.fillStyle = fg;
+            ctx.fillText(str, size, 1.85 * size);
+            return c.toDataURL().split(",")[1];
+          },
+          [sentence, size, bg, fg],
+        );
+        if (await page.locator("#sms").inputValue()) await act("지우기");
+        await choose.setInputFiles({
+          name: "synthetic.png",
+          mimeType: "image/png",
+          buffer: Buffer.from(encoded, "base64"),
+        });
+        await page.waitForSelector("#input-help [role=status], #input-help [role=alert]", {
+          timeout: 30000,
+        });
+        const read = await page.locator("#sms").inputValue();
+        results.push({ sentence, size, bg, fg, read, exact: normalize(sentence) === normalize(read) });
+      }
+    if (folder) writeFileSync(folder + "/ocr-check.json", JSON.stringify(results, null, 2) + "\n");
+    console.log(
+      results.length,
+      results.filter((x) => x.exact).length,
+      results.filter((x) => !x.exact).map(({ size, read }) => ({ size, read })),
+    );
+
+    await go();
+  }
   const input = page.locator("#sms"),
     file = page.locator("input[type=file]");
   await go();
@@ -302,7 +357,16 @@ try {
     traffic.length,
   );
   assert.match((await input.inputValue()).replace(/\s/g, ""), /도서관예약이완료되었습니다/);
+  const photoPreview = page.locator(".previewCrop img");
+  await photoPreview.evaluate((x) => x.decode());
+  const previewSource = await photoPreview.getAttribute("src");
+  assert.match(previewSource, /^blob:/);
+  await act("사진 확대");
+  assert.equal(await photoPreview.getAttribute("class"), "double");
   await input.fill("도서관 예약이 완료되었습니다.");
+  assert.equal(await photoPreview.count(), 1);
+  await act("사진 닫기");
+  assert.equal(await photoPreview.count(), 0);
   await act("문자 확인하기");
   assert.match(await page.locator(".chips").innerText(), /안내 표현/);
   assert(traffic.every(([m, u]) => m === "GET" && u.startsWith(base)));

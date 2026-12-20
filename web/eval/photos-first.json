@@ -1,0 +1,98 @@
+[
+  {
+    "sentence": "도서관 예약이 완료되었습니다.",
+    "size": 42,
+    "bg": "#fff",
+    "fg": "#101515",
+    "read": "도서관 예약이 완료되었습니다.",
+    "exact": true
+  },
+  {
+    "sentence": "도서관 예약이 완료되었습니다.",
+    "size": 24,
+    "bg": "#ffec76",
+    "fg": "#1e2225",
+    "read": "도서관 예약이 완료되었습니다.",
+    "exact": true
+  },
+  {
+    "sentence": "도서관 예약이 완료되었습니다.",
+    "size": 20,
+    "bg": "#22262b",
+    "fg": "#fdfdfd",
+    "read": "도서관 예약이 완료되었습니다.",
+    "exact": true
+  },
+  {
+    "sentence": "가상 문자입니다. 새 번호로 연락해 주세요.",
+    "size": 42,
+    "bg": "#fff",
+    "fg": "#101515",
+    "read": "가상 문자입니다. 새 번호로 연락해 주세요.",
+    "exact": true
+  },
+  {
+    "sentence": "가상 문자입니다. 새 번호로 연락해 주세요.",
+    "size": 24,
+    "bg": "#ffec76",
+    "fg": "#1e2225",
+    "read": "가상 문자입니다. 새 번로로 연락해 주세요.",
+    "exact": false
+  },
+  {
+    "sentence": "가상 문자입니다. 새 번호로 연락해 주세요.",
+    "size": 20,
+    "bg": "#22262b",
+    "fg": "#fdfdfd",
+    "read": "가상 문자입니다. 새 번호로 연락해 주세요.",
+    "exact": true
+  },
+  {
+    "sentence": "연습용 앱 설치를 요청합니다.",
+    "size": 42,
+    "bg": "#fff",
+    "fg": "#101515",
+    "read": "연습용 설치를 요청합니다.",
+    "exact": false
+  },
+  {
+    "sentence": "연습용 앱 설치를 요청합니다.",
+    "size": 24,
+    "bg": "#ffec76",
+    "fg": "#1e2225",
+    "read": "연습용 A 설치를 요청합니다.",
+    "exact": false
+  },
+  {
+    "sentence": "연습용 앱 설치를 요청합니다.",
+    "size": 20,
+    "bg": "#22262b",
+    "fg": "#fdfdfd",
+    "read": "연습용 A 설치를 요청합니다.",
+    "exact": false
+  },
+  {
+    "sentence": "택배 안내 https://parcel.invalid",
+    "size": 42,
+    "bg": "#fff",
+    "fg": "#101515",
+    "read": "택배 안내 https://parcel.invalid",
+    "exact": true
+  },
+  {
+    "sentence": "택배 안내 https://parcel.invalid",
+    "size": 24,
+    "bg": "#ffec76",
+    "fg": "#1e2225",
+    "read": "택배 안내 https://parcel.invalid",
+    "exact": true
+  },
+  {
+    "sentence": "택배 안내 https://parcel.invalid",
+    "size": 20,
+    "bg": "#22262b",
+    "fg": "#fdfdfd",
+    "read": "택배 안내 https://parcel.invalid",
+    "exact": true
+  }
+]

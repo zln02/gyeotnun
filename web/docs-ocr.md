@@ -11,7 +11,7 @@ node scripts/prepare-ocr.mjs
 node --test src/photo.test.mjs
 ```
 
-`readPhoto(file, { signal, onProgress })`는 인식한 문자열을 반환하는 비동기 함수다. `signal`은 AbortSignal이며 취소는 `AbortError`로 처리한다. `onProgress`에 전달되는 0~1 값은 단계별 표시를 위한 추정치다. 파일을 바꾸거나 화면을 떠날 때 이전 호출을 취소한다. 기존 입력은 판독 성공 후에만 교체한다. 사진 미리보기는 저장하지 않는다.
+`readPhoto(file, { signal, onProgress })`는 인식한 문자열을 반환하는 비동기 함수다. `signal`은 AbortSignal이며 취소는 `AbortError`로 처리한다. `onProgress`에 전달되는 0~1 값은 단계별 표시를 위한 추정치다. 파일을 바꾸거나 화면을 떠날 때 이전 호출을 취소한다. 기존 입력은 판독 성공 후에만 교체한다. 성공하면 파일 정보를 제거한 사진을 입력칸 위에 띄운다. 사진 닫기, 새 입력, 다음 단계 또는 탭 이동 때 임시 주소를 해제한다. 긴 변이 1,200픽셀 이하이면 인식 전에 가로와 세로를 각각 두 배로 키운다.
 
 - PNG·JPEG·정지 WebP에 한해 8MiB 이하, 최대 2,400만 화소, 긴 변 12,000px까지 받는다. 확장자에 의존하지 않고 파일 형식, 헤더, 디코딩 후 크기를 확인한다.
 - 캔버스에서 긴 변 2,600px, 약 400만 화소 이내로 줄인 뒤 새 PNG를 만들어 워커에 전달한다. 원본의 메타데이터와 파일명은 전달하지 않는다. 긴 스크린샷은 축소 과정에서 작은 글자가 흐려질 수 있다.
@@ -28,3 +28,17 @@ node --test src/photo.test.mjs
 
 - [Tesseract.js](https://github.com/naptha/tesseract.js)와 [Tesseract.js-core](https://github.com/naptha/tesseract.js-core) 7.0.0의 배포 라이선스와 워커 번들 고지는 `ocr/licenses/`, `ocr/worker.min.js.LICENSE.txt`, `ocr/NOTICE.txt`에 복사한다.
 - `@tesseract.js-data/kor`와 `@tesseract.js-data/eng` 1.0.0의 패키지 표기는 MIT이고 복사하는 압축 모델의 [원본 저장소 라이선스](https://github.com/naptha/tessdata/blob/gh-pages/LICENSE)는 Apache-2.0이다. 번들 내부의 별도 라이선스가 설치본에 함께 제공되지 않은 항목은 출처를 고지 파일에 적었다. 재배포할 때 고지 범위를 다시 확인한다.
+
+## 합성 이미지 확인 결과
+
+Mac의 Chrome에서 가상 문장 네 개를 42px 밝은 배경, 24px 노란 배경, 20px 어두운 배경으로 렌더링했다. 공백을 제외하고 전체 문장이 같아야 일치로 셌다. 배경과 글자 크기가 함께 바뀌므로 특정 요인의 효과를 분리하지 못한다. 실제 사진 인식률로 일반화할 수 없다.
+
+| 처리 | 원문과 일치 | 기록 |
+|---|---:|---|
+| 기존 한글·영문 | 8/12 | [첫 실행](eval/photos-first.json) |
+| 한글만 사용한 실험 | 5/12 | [주소와 영문 오독](eval/photos-korean.json) |
+| 한글·영문과 작은 사진 확대 | 9/12 | [동일 자료 재검사](eval/photos-replay.json) |
+
+마지막 세 오류 모두 같은 문장에서 ‘앱’이 빠지거나 영문자로 바뀌었다. 이때 단서도 사라졌다. 사진을 바로 옆에서 확인할 수 있도록 입력칸 위에 미리보기와 확대를 넣었다. 화면에서 편집한 뒤 ‘문자 확인하기’를 누르면 다음 단계로 이동한다. 읽은 글이 불분명하면 입력을 수정하거나 ‘다른 단서 직접 고르기’를 사용한다.
+
+빌드 후 [브라우저 검사 준비](../docs/reader.md)를 마치고 `npm run test:ui -- --photos`를 실행한다. 이 자료는 사람이 실제로 찍은 사진이나 사용 기록을 포함하지 않는다.
