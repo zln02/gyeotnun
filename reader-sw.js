@@ -65,19 +65,19 @@
 })({
   "base": "/gyeotnun/",
   "shell": {
-    "version": "a82ad8acc17653c344af",
+    "version": "29f50f3792e2dfd2df0d",
     "resources": {
-      "/gyeotnun/index.html": "sha256-mv3XM/i5rbWjyPFPct+VYhhVVJXwonwD3zdh298R5Rs=",
+      "/gyeotnun/index.html": "sha256-v/AX+fKtAk2YdbuWkmNi9xbKVwaIpDj97SjKIEzSGPg=",
       "/gyeotnun/reader.webmanifest": "sha256-B1w8+ZOz9sPUwH32vNzZnbmIIgtDlyp9zcPlgyI+sT8=",
       "/gyeotnun/reader-192.png": "sha256-GWZhjSx+iHoR8mD18XuXyKkTwYaMRDxevw6azbTz0bY=",
       "/gyeotnun/reader-512.png": "sha256-t8/os7fcr556gpmXbFLE4zsmDWwZA9ixd2P9J10pxnY=",
       "/gyeotnun/eyes.svg": "sha256-kYcXlz9YT4oZQ42xeaXrJNS+/EQOa2v+Lo1Yv30MGL4=",
       "/gyeotnun/guide.svg": "sha256-H/w5NxctBpTlTu2LdkFphR8ShlP3qTP5X9aldnAr6R8=",
-      "/gyeotnun/assets/index-DGkxXDBl.js": "sha256-WL634os+uTgfKXbI2iTx+92aJ06M/YHkRUjGKPqkECA=",
+      "/gyeotnun/assets/index-DXrZR0kT.js": "sha256-a/Esb0h5jNMDfvLkk0BMXEJitABVI6/vdvZh3tgtWTE=",
       "/gyeotnun/assets/client-Bh-W1TDz.js": "sha256-SuR+aQ5TxldvWWR2JIJ9q+KED0pm0F21u3jpIR5qD7o=",
-      "/gyeotnun/assets/reader-CLCr_e82.js": "sha256-yNVXhdqKW1JW2x4qmIQnadqcntrwFgeNphJCTCUG9LM=",
-      "/gyeotnun/assets/reader-C18NR42m.css": "sha256-POMaUoRBnKKzTU1dgBm0ODYC3D0PuJBU5SH9kf3/jbI=",
-      "/gyeotnun/assets/photo-C5posWPC.js": "sha256-i9TM8wGxwrVWjSmMJhFVeluEpCq3trnVi4hAWGEK/Eg=",
+      "/gyeotnun/assets/reader-Dngt3q6T.js": "sha256-09ljbu6tG/UrfBFSFhJQrjUvjYmnUJTdEMFWDdKBKAo=",
+      "/gyeotnun/assets/reader-Db1Xoa6B.css": "sha256-HFkAtykk5s3VI7bYAdNVOSpRDarP1HALU5z0SVEwNvM=",
+      "/gyeotnun/assets/photo-Bi8lB70g.js": "sha256-dRedDiCLYuFQ3K0uzBkjUFRO3Y+4Mh3Nt07Yg684R/M=",
       "/gyeotnun/assets/PretendardVariable-CJuje-Rk.woff2": "sha256-lZnxL9QvwLzhzVC0egwCLhCNeqZN0NG7DtRPMoLZALQ="
     }
   },
