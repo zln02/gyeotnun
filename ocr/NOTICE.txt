@@ -13,3 +13,5 @@ idb-keyval · licenses/idb-keyval.txt
 bmp-js · licenses/bmp-js.txt
 is-url · licenses/is-url.txt
 zlibjs · licenses/zlibjs.txt
+PaddleOCR Korean PP-OCRv5 mobile · PaddlePaddle Authors · Apache-2.0 · https://huggingface.co/monkt/paddleocr-onnx/tree/7b02d0a30a07ba2b92ad1ff5a8941ae2c633de65/languages/korean
+ONNX Runtime Web · Microsoft · MIT · https://github.com/microsoft/onnxruntime
