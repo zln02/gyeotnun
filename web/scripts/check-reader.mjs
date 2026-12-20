@@ -349,6 +349,25 @@ try {
   assert.equal(await page.locator("[rel=manifest]").count(), 0);
   assert(traffic.every(([m, u]) => m === "GET" && u.startsWith(base)));
   console.log("Legacy OK, cache files", entries.length);
+  await page.locator(".portfolio-demo-primary").click();
+  await page.locator(".portfolio-demo-home").waitFor({ state: "hidden" });
+  await go("?legacy=1");
+  await page.locator(".portfolio-demo-secondary").click();
+  await page.locator(".portfolio-demo-home").waitFor({ state: "hidden" });
+  await page.goto(base + "watch.html");
+  const video = page.locator("video");
+  await video.evaluate((v) => {
+    v.muted = true;
+    return v.play();
+  });
+  await page.waitForFunction(() => document.querySelector("video").currentTime > 0.1);
+  const metadata = await video.evaluate((v) => {
+    v.pause();
+    return [v.duration, v.textTracks[0]?.cues?.length];
+  });
+  console.log("Legacy media duration, captions", metadata);
+  assert(metadata[0] > 40 && metadata[1] > 0);
+  assert(traffic.every(([m, u]) => m === "GET" && u.startsWith(base)));
   assert.deepEqual(errors, []);
 } finally {
   await browser?.close();

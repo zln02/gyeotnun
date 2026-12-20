@@ -1,5 +1,5 @@
 // Match the original Pages deployment. The old walkthrough belongs to the team version.
-import { mkdirSync, copyFileSync } from "node:fs";
+import { mkdirSync, copyFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 const root = "../docs/portfolio";
 const stem = "gyeotnun-screen-walkthrough";
@@ -11,3 +11,5 @@ execFileSync("python3", [
   root + "/" + stem + ".srt",
   "dist/media/" + stem + ".vtt",
 ]);
+
+writeFileSync("dist/.nojekyll", "");
