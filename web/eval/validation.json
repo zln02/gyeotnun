@@ -1,0 +1,119 @@
+{
+  "dataset": "fa6fa79e82ebfbdadd11f06a194e81fd2355c1b248368fdbf5b099f296560c8d",
+  "implementation": "ad5f0184fa64ab8ca66ca067ea15b75a2bac48357d0112f4cc6cc052817ef52e",
+  "total": 42,
+  "confusion": {
+    "routine": {
+      "request": 1,
+      "routine": 11,
+      "unclear": 1
+    },
+    "request": {
+      "request": 20,
+      "routine": 0,
+      "unclear": 1
+    },
+    "unclear": {
+      "request": 0,
+      "routine": 0,
+      "unclear": 8
+    }
+  },
+  "contexts": 39,
+  "sets": 38,
+  "errors": [],
+  "routine": {
+    "n": 13,
+    "falseAction": 1
+  },
+  "signals": {
+    "money": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0
+    },
+    "link": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0
+    },
+    "secret": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0
+    },
+    "contact": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0
+    },
+    "urgent": {
+      "tp": 6,
+      "fp": 1,
+      "fn": 1
+    },
+    "app": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 2
+    }
+  },
+  "missed": [
+    {
+      "id": "HO-018",
+      "context": "request",
+      "expected": [],
+      "observed": "unclear",
+      "signals": []
+    },
+    {
+      "id": "HO-021",
+      "context": "request",
+      "expected": [
+        "app",
+        "urgent"
+      ],
+      "observed": "request",
+      "signals": [
+        "urgent"
+      ]
+    },
+    {
+      "id": "HO-024",
+      "context": "routine",
+      "expected": [],
+      "observed": "request",
+      "signals": [
+        "urgent"
+      ]
+    },
+    {
+      "id": "HO-026",
+      "context": "request",
+      "expected": [
+        "urgent",
+        "contact"
+      ],
+      "observed": "request",
+      "signals": [
+        "contact"
+      ]
+    },
+    {
+      "id": "HO-027",
+      "context": "request",
+      "expected": [
+        "app"
+      ],
+      "observed": "request",
+      "signals": []
+    },
+    {
+      "id": "HO-042",
+      "context": "routine",
+      "expected": [],
+      "observed": "unclear",
+      "signals": []
+    }
+  ]
+}

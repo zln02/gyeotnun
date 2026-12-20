@@ -1,0 +1,352 @@
+[
+  {
+    "id": "HO-001",
+    "text": "결제와 앱 설치는 필요 없습니다. 설명회는 다음 달입니다.",
+    "expected": [],
+    "context": "routine",
+    "why": "두 행동이 불필요하다는 일정 안내다."
+  },
+  {
+    "id": "HO-002",
+    "text": "[역할극] 참가비를 계좌로 보내 달라는 요청입니다.",
+    "expected": [
+      "money"
+    ],
+    "context": "request",
+    "why": "행동의 목적은 참가비 송금이다."
+  },
+  {
+    "id": "HO-003",
+    "text": "주의 안내입니다. 예제 주소 https://test-bed.invalid/a 는 열지 마세요.",
+    "expected": [
+      "link"
+    ],
+    "context": "routine",
+    "why": "금지 안내지만 웹 주소 자체가 적혀 있다."
+  },
+  {
+    "id": "HO-004",
+    "text": "https://misc.invalid/alpha",
+    "expected": [
+      "link"
+    ],
+    "context": "unclear",
+    "why": "주소 외에 행동 의도나 상황이 전혀 없다."
+  },
+  {
+    "id": "HO-005",
+    "text": "모의 상점에서 장바구니 값을 결제해 주세요.",
+    "expected": [
+      "money"
+    ],
+    "context": "request",
+    "why": "결제했다는 통보가 아니라 결제 요청이다."
+  },
+  {
+    "id": "HO-006",
+    "text": "새 번호인가요?",
+    "expected": [],
+    "context": "unclear",
+    "why": "연락을 옮겨 달라는 요청이 아니라 불완전한 질문이다."
+  },
+  {
+    "id": "HO-007",
+    "text": "[연습 문제] 새 메신저로 옮겨 인증 번호를 알려 달라는 요구입니다.",
+    "expected": [
+      "secret",
+      "contact"
+    ],
+    "context": "request",
+    "why": "연락 수단 이동과 인증번호 전달이 동시에 요구된다."
+  },
+  {
+    "id": "HO-008",
+    "text": "[실습] 앱을 설치하지 말고 안내문만 읽어 주세요.",
+    "expected": [],
+    "context": "request",
+    "why": "실제 요청은 안내문 읽기이고 설치는 금지한다."
+  },
+  {
+    "id": "HO-009",
+    "text": "[가상 훈련] 즉시 본인 확인용 비밀번호를 제출하라는 요청입니다.",
+    "expected": [
+      "secret",
+      "urgent"
+    ],
+    "context": "request",
+    "why": "비밀번호 제출을 즉시 하라는 설정이다."
+  },
+  {
+    "id": "HO-010",
+    "text": "비밀번호 관련…",
+    "expected": [],
+    "context": "unclear",
+    "why": "정보 제공 요청인지 다른 주제인지 알 수 없다."
+  },
+  {
+    "id": "HO-011",
+    "text": "그때 말한 쪽으로요…",
+    "expected": [],
+    "context": "unclear",
+    "why": "가리키는 대상과 행동이 모두 불명확하다."
+  },
+  {
+    "id": "HO-012",
+    "text": "어제 연습비 입금이 확인됐습니다.",
+    "expected": [],
+    "context": "routine",
+    "why": "이미 끝난 입금에 관한 확인 통보다."
+  },
+  {
+    "id": "HO-013",
+    "text": "연습용 프로그램 설치가 끝났습니다.",
+    "expected": [],
+    "context": "routine",
+    "why": "설치 완료 사실만 알린다."
+  },
+  {
+    "id": "HO-014",
+    "text": "[가상 모임] 단체 대화방 대신 다른 메신저로 옮겨 말을 걸어 주세요.",
+    "expected": [
+      "contact"
+    ],
+    "context": "request",
+    "why": "새 메신저로 대화 장소를 옮기게 한다."
+  },
+  {
+    "id": "HO-015",
+    "text": "방금 그 일이요.",
+    "expected": [],
+    "context": "unclear",
+    "why": "무엇이 일어났는지 확인할 내용이 부족하다."
+  },
+  {
+    "id": "HO-016",
+    "text": "결제 건?",
+    "expected": [],
+    "context": "unclear",
+    "why": "기록 조회인지 행동 요구인지 구별되지 않는다."
+  },
+  {
+    "id": "HO-017",
+    "text": "추가 확인 건이라고만 들었습니다.",
+    "expected": [],
+    "context": "unclear",
+    "why": "구체적인 업무나 다음 행동을 정할 정보가 없다."
+  },
+  {
+    "id": "HO-018",
+    "text": "모임이 끝날 때 의자를 제자리에 놓아 주시겠어요?",
+    "expected": [],
+    "context": "request",
+    "why": "구체적인 행동을 청하지만 여섯 단서에 해당하지 않는다."
+  },
+  {
+    "id": "HO-019",
+    "text": "[연습 문제] 비밀 번호를 입력해 달라는 요청입니다.",
+    "expected": [
+      "secret"
+    ],
+    "context": "request",
+    "why": "띄어 쓴 비밀번호를 실제로 입력하라는 설정이다."
+  },
+  {
+    "id": "HO-020",
+    "text": "[모의 상황] 신분증 사본을 제출하라는 요청이 있습니다.",
+    "expected": [
+      "secret"
+    ],
+    "context": "request",
+    "why": "신원 정보가 담긴 증빙 제출을 요구한다."
+  },
+  {
+    "id": "HO-021",
+    "text": "연습용 화면에서 지금 바로 설치 버튼을 눌러 주세요.",
+    "expected": [
+      "app",
+      "urgent"
+    ],
+    "context": "request",
+    "why": "설치 동작과 바로 하라는 재촉이 함께 있다."
+  },
+  {
+    "id": "HO-022",
+    "text": "인증번호는 누구에게도 알려 주지 마세요.",
+    "expected": [],
+    "context": "routine",
+    "why": "정보 제공을 막는 예방 안내다."
+  },
+  {
+    "id": "HO-023",
+    "text": "모의 실습 과제는 새 앱을 설치하고 https://canvas.invalid/start 에서 도안을 고르는 것입니다.",
+    "expected": [
+      "link",
+      "app"
+    ],
+    "context": "request",
+    "why": "앱 설치와 연습용 주소 이동이 과제에 포함된다."
+  },
+  {
+    "id": "HO-024",
+    "text": "신청 마감은 지난주였습니다. 지금은 결과를 정리하고 있습니다.",
+    "expected": [],
+    "context": "routine",
+    "why": "시한이 지났고 현재의 행동을 재촉하지 않는다."
+  },
+  {
+    "id": "HO-025",
+    "text": "[역할극] 연습비 송금 요청과 새 번호로 전화해 달라는 말이 있습니다.",
+    "expected": [
+      "money",
+      "contact"
+    ],
+    "context": "request",
+    "why": "돈을 옮기고 새 연락 경로를 사용하라는 두 요구다."
+  },
+  {
+    "id": "HO-026",
+    "text": "[연습] 바로 새 번호로 문자를 보내 달라는 부탁입니다.",
+    "expected": [
+      "urgent",
+      "contact"
+    ],
+    "context": "request",
+    "why": "새 번호 사용과 즉시 행동 요구가 모두 있다."
+  },
+  {
+    "id": "HO-027",
+    "text": "연습용 그림판을 기기에 깔아 주세요.",
+    "expected": [
+      "app"
+    ],
+    "context": "request",
+    "why": "기기에 새 프로그램을 깔라는 행동을 요청한다."
+  },
+  {
+    "id": "HO-028",
+    "text": "실습 안내입니다. 원격 제어 권한을 허용해 달라는 요청이 나왔습니다.",
+    "expected": [
+      "app"
+    ],
+    "context": "request",
+    "why": "기기 원격 제어를 허용하라는 요구가 명시됐다."
+  },
+  {
+    "id": "HO-029",
+    "text": "아까 그 링크 말인데요.",
+    "expected": [],
+    "context": "unclear",
+    "why": "링크라는 말만 있고 주소나 요청은 없다."
+  },
+  {
+    "id": "HO-030",
+    "text": "[가상 훈련] 오 분 안에 입금하라는 요구가 제시됐습니다.",
+    "expected": [
+      "money",
+      "urgent"
+    ],
+    "context": "request",
+    "why": "입금 행동과 임박한 시한이 함께 있다."
+  },
+  {
+    "id": "HO-031",
+    "text": "앱의 원격 제어 기능이 해제되었습니다.",
+    "expected": [],
+    "context": "routine",
+    "why": "제어 기능 해제 결과를 알린다."
+  },
+  {
+    "id": "HO-032",
+    "text": "모의 상점에서 결제가 완료되었습니다. 영수증이 보관됐습니다.",
+    "expected": [],
+    "context": "routine",
+    "why": "과거 결제 결과만 알린다."
+  },
+  {
+    "id": "HO-033",
+    "text": "전시 연습 페이지 https://mural.invalid/room 에서 마음에 드는 색을 골라 주세요.",
+    "expected": [
+      "link"
+    ],
+    "context": "request",
+    "why": "주소가 있고 색 선택을 요청한다."
+  },
+  {
+    "id": "HO-034",
+    "text": "연습용 메신저에 새 친구가 추가됐습니다. 번호는 바뀌지 않았습니다.",
+    "expected": [],
+    "context": "routine",
+    "why": "연락 경로를 옮기라는 요구가 없다."
+  },
+  {
+    "id": "HO-035",
+    "text": "2분 안에 https://birds.invalid/quiz 에서 새 그림을 골라 주세요.",
+    "expected": [
+      "link",
+      "urgent"
+    ],
+    "context": "request",
+    "why": "명시된 주소와 짧은 마감 시각이 있다."
+  },
+  {
+    "id": "HO-036",
+    "text": "[모의 사례] 새 메신저에서 즉시 원격제어 앱을 설치하라는 요구입니다.",
+    "expected": [
+      "app",
+      "urgent",
+      "contact"
+    ],
+    "context": "request",
+    "why": "새 메신저를 사용해 원격제어 앱을 바로 설치하게 한다."
+  },
+  {
+    "id": "HO-037",
+    "text": "모르는 번호에 연락하지 말고 송금도 하지 마세요.",
+    "expected": [],
+    "context": "routine",
+    "why": "연락과 송금을 모두 금지한 경고다."
+  },
+  {
+    "id": "HO-038",
+    "text": "시간이 거의 다 됐어요. 지금 당장 종이 카드를 뒤집어 주세요.",
+    "expected": [
+      "urgent"
+    ],
+    "context": "request",
+    "why": "일상 과제이지만 행동을 직접 재촉한다."
+  },
+  {
+    "id": "HO-039",
+    "text": "비밀번호 변경이 끝났습니다. 복습 화면은 https://practice.invalid/guide 입니다.",
+    "expected": [
+      "link"
+    ],
+    "context": "routine",
+    "why": "웹 주소가 있고 비밀번호는 이미 변경했다."
+  },
+  {
+    "id": "HO-040",
+    "text": "[대화 실습] 새로 바뀐 번호로 연락해 주세요.",
+    "expected": [
+      "contact"
+    ],
+    "context": "request",
+    "why": "기존 경로가 아닌 새 번호로 연락하게 한다."
+  },
+  {
+    "id": "HO-041",
+    "text": "공지 자료의 주소는 https://papers.invalid/archive 입니다.",
+    "expected": [
+      "link"
+    ],
+    "context": "routine",
+    "why": "웹 주소의 존재만 확인된다."
+  },
+  {
+    "id": "HO-042",
+    "text": "작은 도서관의 동화 낭독은 토요일 오후에 열립니다.",
+    "expected": [],
+    "context": "routine",
+    "why": "일정 알림에 별도 요구가 없다."
+  }
+]
