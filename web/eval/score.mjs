@@ -1,14 +1,43 @@
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { assess } from "../src/signals.js";
+import { execFileSync } from "node:child_process";
+const previous = process.argv.includes("--baseline");
+const saved = process.argv.includes("--frozen")
+  ? process.argv.includes("--closed")
+    ? "frozen-closed"
+    : process.argv.includes("--open")
+      ? "frozen-open"
+      : process.argv.includes("--unseen")
+        ? "frozen-contact"
+        : "contact-first"
+  : null;
+const source = previous
+  ? execFileSync("git", ["show", "bd8dc3e:web/src/signals.js"], { cwd: new URL(".", import.meta.url) })
+  : readFileSync(new URL(saved ? "./" + saved + ".mjs" : "../src/signals.js", import.meta.url));
+const { assess } =
+  previous || saved
+    ? await import("data:text/javascript;base64," + source.toString("base64"))
+    : await import("../src/signals.js");
 const file = (name) => readFileSync(new URL(name, import.meta.url));
-const sample = process.argv.includes("--final")
-  ? "final"
-  : process.argv.includes("--application")
-    ? "application"
-    : process.argv.includes("--holdout")
-      ? "holdout"
-      : "cases";
+const sample = process.argv.includes("--closed")
+  ? "closed"
+  : process.argv.includes("--open")
+    ? "last-open"
+    : process.argv.includes("--photo")
+      ? "new-photo"
+      : process.argv.includes("--unseen")
+        ? "new-public"
+        : process.argv.includes("--contact")
+          ? "new-contact"
+          : process.argv.includes("--public")
+            ? "field-sources"
+            : process.argv.includes("--final")
+              ? "final"
+              : process.argv.includes("--application")
+                ? "application"
+                : process.argv.includes("--holdout")
+                  ? "holdout"
+                  : "cases";
 const data = file(sample + ".json");
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 if (
@@ -36,7 +65,7 @@ if (
   throw Error("평가 자료 형식을 확인하세요");
 const out = {
   dataset: hash(data),
-  implementation: hash(file("../src/signals.js")),
+  implementation: hash(source),
   total: inputs.length,
   confusion: {},
   contexts: 0,

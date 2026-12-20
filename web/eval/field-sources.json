@@ -1,0 +1,148 @@
+[
+  {
+    "id": "PUBLIC-01",
+    "text": "아빠한테 임시 번호로 문자를 보내고 그 번호를 등록해 톡을 달랬대요.",
+    "expected": [
+      "contact"
+    ],
+    "context": "request",
+    "why": "출처의 일부를 간접화법으로 재구성함(원문 미인용). 붙임 2의 첫 문자에서 임시 번호를 메신저에 등록하고 말을 걸도록 했다.",
+    "sourceTitle": "관계부처 합동 · 설 명절, 택배와 교통법규위반 사칭 문자사기 주의! (붙임 2)",
+    "sourceUrl": "https://www.kmcc.go.kr/download.do?fileSeq=55468",
+    "sourceDate": "2023-01-16",
+    "kind": "real-event"
+  },
+  {
+    "id": "PUBLIC-02",
+    "text": "아들이라며 폰을 고칠 때까진 이 번호로 문자만 된다고 했대요.",
+    "expected": [],
+    "context": "unclear",
+    "why": "출처의 일부를 간접화법으로 재구성함(원문 미인용). 판결의 기초사실 중 첫 대화에서 발신자가 임시 전화의 상태를 설명했다. 수신자에게 연락처를 바꾸라고 했는지는 불분명하다.",
+    "sourceTitle": "국가법령정보센터 · 서울서부지법 2023나43126 부당이득반환청구의소",
+    "sourceUrl": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=614543",
+    "sourceDate": "2024-06-14",
+    "kind": "real-event"
+  },
+  {
+    "id": "PUBLIC-03",
+    "text": "아들인 줄 알았는데 톡 아이디가 바뀌었다며 새 아이디를 추가해 달랬어.",
+    "expected": [
+      "contact"
+    ],
+    "context": "request",
+    "why": "출처의 일부를 간접화법으로 재구성함(원문 미인용). 기사 첫 사례에서 바뀐 메신저 아이디를 등록해 달라는 요청이 있었다.",
+    "sourceTitle": "연합뉴스 · 아들 사칭 메신저피싱 피해 사례 보도",
+    "sourceUrl": "https://www.yna.co.kr/view/AKR20200624045900004",
+    "sourceDate": "2020-06-24",
+    "kind": "real-event"
+  },
+  {
+    "id": "PUBLIC-04",
+    "text": "큰애 이름으로 톡이 왔는데 평소 쓰던 대화방과 다른 방이었다더라.",
+    "expected": [],
+    "context": "unclear",
+    "why": "출처의 일부를 간접화법으로 재구성함(원문 미인용). 필자가 대화방이 달랐다고 회상한 대목이다. 새 방이 나타난 사실만으로 이동 요청을 확정할 수 없다.",
+    "sourceTitle": "영남일보 · [시민기자 세상보기] 카카오톡 피싱, 당신도 예외는 아니다",
+    "sourceUrl": "https://www.yeongnam.com/web/view.php?key=20191211.010130804010001",
+    "sourceDate": "2019-12-11",
+    "kind": "real-event"
+  },
+  {
+    "id": "PUBLIC-05",
+    "text": "폰 수리 중이라 통화가 어렵다며 다른 번호를 메신저 친구로 넣어 달라고 했대요.",
+    "expected": [
+      "contact"
+    ],
+    "context": "request",
+    "why": "출처의 일부를 간접화법으로 재구성함(원문 미인용). 붙임 1 첫 유형은 부모에게 다른 번호로 친구 등록을 요구하는 상황을 예시한다.",
+    "sourceTitle": "금융감독원 · 소비자경보 2022-13호 (붙임 1, 가족·친구 등 지인 사칭 메신저피싱 예시)",
+    "sourceUrl": "https://www.shinhancard.com/pconts/download/person/20221007649252.pdf#page=6",
+    "sourceDate": "2022-10-06",
+    "kind": "illustration"
+  },
+  {
+    "id": "PUBLIC-06",
+    "text": "딸의 메신저 계정에서 휴대폰 화면이 깨졌다는 연락이 왔다고 해요.",
+    "expected": [],
+    "context": "unclear",
+    "why": "출처의 일부를 간접화법으로 재구성함(원문 미인용). 두 번째 피해자의 최초 수신 내용만 요약했다. 화면 파손을 알려 온 상황만으로 연락 경로 변경을 요청했는지는 알 수 없다.",
+    "sourceTitle": "매일경제 · 카톡 메시지 진위 확인 관련 보도",
+    "sourceUrl": "https://stock.mk.co.kr/news/view/49280",
+    "sourceDate": "2023-02-26",
+    "kind": "real-event"
+  },
+  {
+    "id": "PUBLIC-07",
+    "text": "딸이라면서 폰이 먹통이라 임시 번호를 카톡에 등록해서 말을 걸어 달랬대.",
+    "expected": [
+      "contact"
+    ],
+    "context": "request",
+    "why": "출처의 일부를 간접화법으로 재구성함(원문 미인용). 판결의 기초사실에 적힌 첫 문자에서 임시 번호로 친구를 맺고 대화해 달라고 했다.",
+    "sourceTitle": "국가법령정보센터 · 수원지방법원 성남지원 2022가단6453 채무부존재확인",
+    "sourceUrl": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=619411",
+    "sourceDate": "2023-09-20",
+    "kind": "real-event"
+  },
+  {
+    "id": "PUBLIC-08",
+    "text": "아는 사람인 척 새 계정을 만든 쪽에서 먼저 친구로 추가했대요.",
+    "expected": [],
+    "context": "unclear",
+    "why": "출처의 일부를 간접화법으로 재구성함(원문 미인용). 수법 안내의 계정 생성과 친구 추가 단계다. 발신자가 한 행동만 서술돼 수신자에게 요구한 행동은 알 수 없다.",
+    "sourceTitle": "경찰청 · “지인 사칭한 ‘메신저 피싱’ 주의하세요”…예방법은?",
+    "sourceUrl": "https://www.korea.kr/news/policyNewsView.do?newsId=148909014",
+    "sourceDate": "2022-12-05",
+    "kind": "illustration"
+  },
+  {
+    "id": "PUBLIC-09",
+    "text": "처음 보는 번호로 문자가 와서 그 번호를 카톡에 추가한 뒤 연락해 달라더래.",
+    "expected": [
+      "contact"
+    ],
+    "context": "request",
+    "why": "출처의 일부를 간접화법으로 재구성함(원문 미인용). 기사 첫 피해자의 문자에 발신 번호를 메신저에 추가한 뒤 연락하라는 말이 있었다.",
+    "sourceTitle": "미디어펜 · “엄마 나야” 지인사칭형 메신저피싱 급증",
+    "sourceUrl": "https://www.mediapen.com/news/view/660528",
+    "sourceDate": "2021-09-03",
+    "kind": "real-event"
+  },
+  {
+    "id": "PUBLIC-10",
+    "text": "휴대전화를 잃어버렸다면서 새 아이디로 메신저 친구를 맺어 달라고 했대요.",
+    "expected": [
+      "contact"
+    ],
+    "context": "request",
+    "why": "출처의 일부를 간접화법으로 재구성함(원문 미인용). 기사 말미 금융감독원이 주의를 당부한 유형 중 휴대전화 분실을 이유로 새 계정 등록을 부탁한 경우다.",
+    "sourceTitle": "YTN · 딸 사칭 메신저피싱 피해 보도 및 금융감독원 당부",
+    "sourceUrl": "https://www.ytn.co.kr/_ln/0103_202104151445069792",
+    "sourceDate": "2021-04-15",
+    "kind": "illustration"
+  },
+  {
+    "id": "PUBLIC-11",
+    "text": "엄마에게 아들인 것처럼 톡을 보내 친구 일로 부탁이 있다고 했대요.",
+    "expected": [],
+    "context": "unclear",
+    "why": "출처의 일부를 간접화법으로 재구성함(원문 미인용). 사례 3에서 누가 누구에게 어떤 사유를 댔는지만 남겼다. 대화를 다른 연락처로 옮겨 달라는 언급은 없다.",
+    "sourceTitle": "문화체육관광부 국민소통실 · 사례별로 보는 보이스·메신저 피싱 예방법",
+    "sourceUrl": "https://www.korea.kr/news/policyNewsView.do?newsId=148866774",
+    "sourceDate": "2019-11-21",
+    "kind": "real-event"
+  },
+  {
+    "id": "PUBLIC-12",
+    "text": "폰을 떨어뜨려 액정이 깨졌다며 문자가 온 번호로 톡 친구를 추가하고 답해 달랬대요.",
+    "expected": [
+      "contact"
+    ],
+    "context": "request",
+    "why": "출처의 일부를 간접화법으로 재구성함(원문 미인용). 경찰청 제공 피해 사례의 첫 문자에 발신 번호를 새로 등록하고 메신저로 답해 달라는 요청이 있었다.",
+    "sourceTitle": "관계부처 합동 · 추석 명절, 스마트폰 해킹(악성앱) 스미싱 문자 주의! (붙임 2, 경찰청 제공)",
+    "sourceUrl": "https://www.kmcc.go.kr/download.do?fileSeq=56892#page=7",
+    "sourceDate": "2023-09-21",
+    "kind": "real-event"
+  }
+]

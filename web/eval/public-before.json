@@ -1,0 +1,112 @@
+{
+  "dataset": "42726430878874ebca3da38e34b3cf01fcc51a78c574ef0d138fed80f7f3b887",
+  "implementation": "43c20276411a2062ec7a9a73dd3dbac3b83b8f2d2055600431c409fc256a73d0",
+  "total": 12,
+  "confusion": {
+    "request": {
+      "request": 5,
+      "routine": 0,
+      "unclear": 2
+    },
+    "unclear": {
+      "request": 4,
+      "routine": 0,
+      "unclear": 1
+    }
+  },
+  "contexts": 6,
+  "sets": 4,
+  "errors": [],
+  "routine": {
+    "n": 0,
+    "falseAction": 0
+  },
+  "signals": {
+    "contact": {
+      "tp": 2,
+      "fp": 3,
+      "fn": 5
+    }
+  },
+  "missed": [
+    {
+      "id": "PUBLIC-01",
+      "context": "request",
+      "expected": [
+        "contact"
+      ],
+      "observed": "request",
+      "signals": []
+    },
+    {
+      "id": "PUBLIC-02",
+      "context": "unclear",
+      "expected": [],
+      "observed": "request",
+      "signals": [
+        "contact"
+      ]
+    },
+    {
+      "id": "PUBLIC-03",
+      "context": "request",
+      "expected": [
+        "contact"
+      ],
+      "observed": "request",
+      "signals": []
+    },
+    {
+      "id": "PUBLIC-05",
+      "context": "request",
+      "expected": [
+        "contact"
+      ],
+      "observed": "unclear",
+      "signals": []
+    },
+    {
+      "id": "PUBLIC-06",
+      "context": "unclear",
+      "expected": [],
+      "observed": "request",
+      "signals": [
+        "contact"
+      ]
+    },
+    {
+      "id": "PUBLIC-08",
+      "context": "unclear",
+      "expected": [],
+      "observed": "request",
+      "signals": [
+        "contact"
+      ]
+    },
+    {
+      "id": "PUBLIC-10",
+      "context": "request",
+      "expected": [
+        "contact"
+      ],
+      "observed": "unclear",
+      "signals": []
+    },
+    {
+      "id": "PUBLIC-11",
+      "context": "unclear",
+      "expected": [],
+      "observed": "request",
+      "signals": []
+    },
+    {
+      "id": "PUBLIC-12",
+      "context": "request",
+      "expected": [
+        "contact"
+      ],
+      "observed": "request",
+      "signals": []
+    }
+  ]
+}

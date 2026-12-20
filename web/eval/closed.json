@@ -1,0 +1,146 @@
+[
+  {
+    "id": "PUBLIC-37",
+    "text": "내가 보낸 게 아닌데? 우리 얘기하는 동안에도 내 이름으로 메시지가 가네.",
+    "expected": [],
+    "context": "routine",
+    "why": "출처의 일부를 한국어로 재서술함(원문 미인용). 필자가 직장 동료와 마주 보고 대화하던 장면을 필자 시점으로 옮겼다. 사칭 메시지 발송을 부인하고 상황을 설명한 말이다.",
+    "sourceTitle": "대한민국 정책브리핑 · 보이스피싱 직접 당해보니, 남 얘기 아니었네",
+    "sourceUrl": "https://www.korea.kr/news/policyNewsView.do?newsId=148861032",
+    "sourceDate": "2019-05-23",
+    "kind": "real-event"
+  },
+  {
+    "id": "PUBLIC-38",
+    "text": "폰이 고장 났으니 이 번호로 문자를 보내 달라는 거였어요.",
+    "expected": [
+      "contact"
+    ],
+    "context": "request",
+    "why": "출처의 일부를 한국어로 재서술함(원문 미인용). 공지에 첨부된 예방 자료의 세 번째 질문에서 자녀를 사칭하며 특정 번호로 문자를 요청한 장면이다. 대학의 게시일 기준이다.",
+    "sourceTitle": "전라북도경찰청·전라북도자치경찰위원회 · 보이스피싱 유형 및 예방법, 전북대학교 생활관 게시",
+    "sourceUrl": "https://likehome.jbnu.ac.kr/home/main/inner.php?mode=view&no=2766&sMenu=D1000",
+    "sourceDate": "2023-04-24",
+    "kind": "illustration"
+  },
+  {
+    "id": "PUBLIC-39",
+    "text": "폰이 고장 나서 친구 폰으로 보냈다며 바뀐 번호로 문자 좀 달래.",
+    "expected": [
+      "contact"
+    ],
+    "context": "request",
+    "why": "출처의 일부를 한국어로 재서술함(원문 미인용). 협회가 확인한 첫 영문 예시에서 친구의 기기로 발신하고 새 번호로 회신해 달라고 했다. 페이지의 갱신일 기준이다.",
+    "sourceTitle": "영국 렉섬 자치구 · 여름방학 문자 사기 주의보, 거래표준협회 기고",
+    "sourceUrl": "https://news.wrexham.gov.uk/parents-beware-of-summer-of-text-message-scams/",
+    "sourceDate": "2023-07-13",
+    "kind": "illustration"
+  },
+  {
+    "id": "PUBLIC-40",
+    "text": "아무리 급하다고 해도 가족과 직접 통화해서 확인하기 전엔 송금하지 마세요.",
+    "expected": [],
+    "context": "routine",
+    "why": "출처의 일부를 한국어로 재서술함(원문 미인용). 공동 예방 수칙은 통화로 확인하기 전에 송금하는 행동을 금지한다. 금전 요청이나 새 연락처 지정은 없다.",
+    "sourceTitle": "대한민국 정책브리핑 · 가족·지인 사칭 메신저피싱 주의 안내",
+    "sourceUrl": "https://www.korea.kr/news/policyNewsView.do?newsId=148901587",
+    "sourceDate": "2022-05-13",
+    "kind": "illustration"
+  },
+  {
+    "id": "PUBLIC-41",
+    "text": "가족이 맞는지 평소에 알던 번호로 다시 걸어서 확인해 봐.",
+    "expected": [],
+    "context": "routine",
+    "why": "출처의 일부를 한국어로 재서술함(원문 미인용). 독일어 보도자료의 가족에게 평소 알던 번호로 다시 전화해 보라는 예방 수칙을 옮겼다.",
+    "sourceTitle": "독일 경찰 범죄예방기관 · 손주와 가족을 사칭하는 전화 사기 예방 보도자료",
+    "sourceUrl": "https://www.polizei-beratung.de/presse/detailseite/falsche-enkel-echte-gefahr-telefonbetrug-rechtzeitig-durchschauen/",
+    "sourceDate": "2026-02-25",
+    "kind": "illustration"
+  },
+  {
+    "id": "PUBLIC-42",
+    "text": "누군지 맞혀 보라더니 그다음엔 새 번호로 저장해 달래요.",
+    "expected": [
+      "contact"
+    ],
+    "context": "request",
+    "why": "출처의 일부를 한국어로 재서술함(원문 미인용). 영문 주간 경보의 지인 사칭 예시에서 이름을 추측하게 한 다음 새 연락처 저장을 부탁하는 순서를 유지했다.",
+    "sourceTitle": "싱가포르 경찰 · Weekly Scams Bulletin 06, 지인 사칭 전화",
+    "sourceUrl": "https://www.police.gov.sg/-/media/8F4F723BEBF8444DA0BAD8CF7F4A8792.ashx#page=1",
+    "sourceDate": "2023-04-28",
+    "kind": "illustration"
+  },
+  {
+    "id": "PUBLIC-43",
+    "text": "자녀가 번호를 바꿨다고요? 예전 번호로 전화나 문자를 해 보세요.",
+    "expected": [],
+    "context": "routine",
+    "why": "출처의 일부를 한국어로 재서술함(원문 미인용). 독일어 예방 안내에서 먼저 자녀의 기존 번호로 통화하거나 메시지를 보내 확인하는 방법을 제시한다.",
+    "sourceTitle": "오스트리아 Watchlist Internet · 자녀의 새 번호 저장 요청에 대처하는 방법",
+    "sourceUrl": "https://www.watchlist-internet.at/news/kind-neue-nummer/",
+    "sourceDate": "2024-09-09",
+    "kind": "illustration"
+  },
+  {
+    "id": "PUBLIC-44",
+    "text": "문자가 안 된다면서 새 번호를 알려 주고 메신저로 답해 달래요.",
+    "expected": [
+      "contact"
+    ],
+    "context": "request",
+    "why": "출처의 일부를 한국어로 재서술함(원문 미인용). 독일어 경보의 두 번째 예시에서 문자 이용이 어렵다는 설명에 이어 새 번호와 메신저 답장 요청이 제시됐다.",
+    "sourceTitle": "오스트리아 Watchlist Internet · 휴대전화 고장을 주장하는 문자 사기 경보",
+    "sourceUrl": "https://www.watchlist-internet.at/news/sms-hallo-mama-mein-handy-ist-kaputt-ist-betruegerisch/",
+    "sourceDate": "2022-11-09",
+    "kind": "illustration"
+  },
+  {
+    "id": "PUBLIC-45",
+    "text": "뭔가 이상하면 일단 끊고 알고 있던 번호로 다시 전화해 봐요.",
+    "expected": [],
+    "context": "routine",
+    "why": "출처의 일부를 한국어로 재서술함(원문 미인용). 영어 경보의 상황 확인 항목에서 통화를 중단한 뒤 기존 번호로 연락해 보도록 안내한다.",
+    "sourceTitle": "미국 미시간주 법무장관실 · 인공지능을 이용한 연말 사기 주의보",
+    "sourceUrl": "https://www.michigan.gov/ag/news/press-releases/2024/12/11/attorney-general-nessel-warns-consumers-about-holiday-scams-using-artificial-intelligence",
+    "sourceDate": "2024-12-11",
+    "kind": "illustration"
+  },
+  {
+    "id": "PUBLIC-46",
+    "text": "원래 아시던 번호로 손주나 아이 부모에게 직접 전화해 보세요.",
+    "expected": [],
+    "context": "routine",
+    "why": "출처의 일부를 한국어로 재서술함(원문 미인용). 영문 예방 수칙은 손주 또는 부모에게 이미 알고 있던 번호로 확인하도록 안내한다.",
+    "sourceTitle": "미국 네브래스카주 은행금융국 · 조부모 대상 사기 예방 안내",
+    "sourceUrl": "https://ndbf.nebraska.gov/what-grandparent-scam",
+    "sourceDate": "2026-04-21",
+    "kind": "illustration"
+  },
+  {
+    "id": "PUBLIC-47",
+    "text": "폰을 물에 빠뜨렸대요. 새 번호로 메신저에서 말 좀 걸어 달라는데요?",
+    "expected": [
+      "contact"
+    ],
+    "context": "request",
+    "why": "출처의 일부를 한국어로 재서술함(원문 미인용). 프랑스어 경보의 첫 예시에서 침수 사실을 내세우며 다른 번호로 메신저 연락을 요청했다.",
+    "sourceTitle": "벨기에 연방경찰 · 자녀의 휴대전화 고장을 내세운 스미싱 경보",
+    "sourceUrl": "https://www.police.be/5998/fr/actualites/maman-mon-telephone-est-casse-ne-tombez-pas-dans-le-piege-du-smishing",
+    "sourceDate": "2024-09-12",
+    "kind": "illustration"
+  },
+  {
+    "id": "PUBLIC-48",
+    "text": "욕실에서 폰이 망가졌대. 예전 번호를 지우고 지금 번호로 저장해 달라네.",
+    "expected": [
+      "contact"
+    ],
+    "context": "request",
+    "why": "출처의 일부를 한국어로 재서술함(원문 미인용). 독일어 안내의 욕실에서 고장이 났다는 예시에서 기존 연락처 삭제와 교체를 제안했다.",
+    "sourceTitle": "오스트리아 Watchlist Internet · 메신저 자녀 사칭 주의 안내",
+    "sourceUrl": "https://www.watchlist-internet.at/news/whatsapp-kriminelle-geben-sich-als-ihr-kind-aus/",
+    "sourceDate": "2022-07-11",
+    "kind": "illustration"
+  }
+]

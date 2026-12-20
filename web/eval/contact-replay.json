@@ -1,0 +1,37 @@
+{
+  "dataset": "62210fdd0b725ebb9f312172bd11efa2ca67330e6f559ccb9953f6309b90e3b0",
+  "implementation": "7a3560c9939130980da598e8a353c50078064490fff52d754605006059fc742c",
+  "total": 60,
+  "confusion": {
+    "routine": {
+      "request": 0,
+      "routine": 21,
+      "unclear": 0
+    },
+    "request": {
+      "request": 33,
+      "routine": 0,
+      "unclear": 0
+    },
+    "unclear": {
+      "request": 0,
+      "routine": 0,
+      "unclear": 6
+    }
+  },
+  "contexts": 60,
+  "sets": 60,
+  "errors": [],
+  "routine": {
+    "n": 21,
+    "falseAction": 0
+  },
+  "signals": {
+    "contact": {
+      "tp": 30,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "missed": []
+}

@@ -1,8 +1,63 @@
-# 곁눈 문자 단서 평가 자료
+# 공개 사례와 합성 사진으로 곁눈을 점검하는 방법
+
+[사례별 비교](https://zln02.github.io/gyeotnun/evidence.html) · [참고한 사용자 연구](../../docs/validation/online-evidence.md) · [기기 내 사진 처리](../docs-ocr.md)
+
+## 공개 출처 48건
+
+공공기관·소비자 보호기관·언론 등의 서로 다른 URL 48개에서 사건 묘사 19건과 경고·예시·대응 안내 29건을 한국어로 재구성했다. 제목·링크·날짜·근거를 각 문항에 남겼다. 보도와 기관 글이 같은 유형이나 사건을 다룰 수 있다. 해외 사례의 번역, 간접화법과 짧은 문장 중심의 선정에 따른 편향이 있다. 개인정보가 있는 수신함과 원문 캡처는 수집하지 않았다. 수집·정답 작성과 규칙 수정을 별도 에이전트로 분리했으며 사람이 검증한 표준 정답은 아니다.
+
+비교 기준은 [이전 공개판 bd8dc3e](https://github.com/zln02/gyeotnun/tree/bd8dc3e/web)다. 각 묶음을 열기 전에 정답과 당시 판별 코드를 동결했다. 한 묶음의 오답을 고친 뒤 다음 자료를 열었다. 첫 시험은 서로 다른 코드로 실행했으므로 한 점수로 합치지 않는다. SHA-256은 파일 중간 변경을 대조하는 용도다.
+
+| 문항과 옵션 | 기존 → 첫 시험 단서 일치 | 첫 시험 연락처 요청을 찾은 수 | 연락처 과잉 표시 | 다시 검사한 단서 일치 |
+|---|---|---|---|---|
+| [1차](field-sources.json) `--public` | [4](public-before.json) → [7/12](public-first.json) | 3/7 | 1/5 | [12/12](public-replay.json) |
+| [2차](new-public.json) `--unseen` | [7](unseen-before.json) → [9/10](unseen-first.json) | 3/4 | 0/6 | [10/10](unseen-replay.json) |
+| [3차](last-open.json) `--open` | [11](open-before.json) → [12/14](open-first.json) | 5/6 | 1/8 | [14/14](open-replay.json) |
+| [4차](closed.json) `--closed` | [8](closed-before.json) → [11/12](closed-first.json) | 5/6 | 0/6 | [12/12](closed-replay.json) |
+
+- 단서는 종류가 전부 일치해야 맞은 것으로 센다. 문맥은 요청·안내·판단 보류를 따로 비교한다. 단서가 비어 있어도 문맥을 틀릴 수 있다.
+- 3차에서는 예방 문구 8건 중 5건을 요청으로 분류했다. 새 번호로 유도하는 표현과 원래 알던 연락처에 다시 확인하라는 조언을 분리했다. 실제 요구를 인용한 경고문은 여전히 잘못 짚을 수 있다.
+- 4차 첫 시험에서 PUBLIC-48의 ‘지금 번호’는 재촉으로 분류했다. 37·43은 문맥이 달랐다. 수정 후 37은 누군가 본인 이름으로 문자를 보낸다는 설명을 판단 보류로 처리한다. 요청이 없는 설명을 곧바로 안전한 안내로 단정할 수 없다는 한계가 있다.
+- [합성 대조군 60건](new-contact.json)에서는 [기존](contact-before.json) 42건, [첫 검사](contact-first.json) 53건, [재검사](contact-replay.json) 60건의 단서가 일치했다. 첫 검사에서 변경 요청 30건 중 5건 누락, 다른 30건 중 2건 과잉 표시였다. 실제 출처와 섞지 않았다.
+
+## 사진도 같은 기준으로 평가했을까?
+
+글자 전체 일치는 유니코드 NFC로 맞추고 공백·줄바꿈만 제거했다. 문장부호 차이도 오답이다. 단서는 사람이 인식문을 고치기 전의 출력으로 검사한다. 화질과 글꼴, 색·크기가 함께 바뀌므로 특정 요소의 효과를 분리할 수 없다.
+
+| 자료 | 글자 일치 | 단서 일치 | 기록 |
+|---|---:|---:|---|
+| [합성 PNG 24장](new-photo.json) | 17 → 23 → 23 | 16 → 16 → 24 | [기존](photos-before-v5.json) · [새 인식기 최초](photos-after-v5.json) · [최종 재검사](photos-current.json) |
+| 3차 JPEG 14장 | 12 → 9 → 10 | 9 → 11 → 14 | [기존](bubbles-before.json) · [첫 시험](bubbles-first.json) · [재검사](bubbles-replay.json) |
+| 4차 JPEG 12장 | 10 → 10 → 10 | 7 → 9 → 12 | [기존](closed-img-before.json) · [첫 시험](closed-img-first.json) · [재검사](closed-img-replay.json) |
+
+3차에서는 새 인식기가 짧은 마지막 줄과 마침표를 놓쳐 기존보다 문장 일치 수가 줄었다. 마지막 한 글자도 줄로 남기도록 보완했다. 4차에서 새 번호 뒤 줄바꿈과 메신저에서의 요청이 분리되는 문제를 고쳤다. ‘바꿨다고’를 ‘바겠다고’로 잘못 읽거나 ‘껐어요’를 ‘겠어요’로 읽는 문제는 남아 있다. [중간 PNG 재검사](photos-retest.json)와 이전 12장도 기록에 보존했다. 이전 12장은 `legacy` 항목이며 새 24장에 합산하지 않았다.
+
+JPEG는 720픽셀 폭의 밝은색·어두운색 말풍선에 가로폭을 기준으로 줄을 바꿔 압축했다. 이미지 처리에 사용한 사진은 전부 브라우저에서 만든 시험 이미지다. 촬영 각도·손떨림·여러 사람이 섞인 대화창·실제 휴대폰 메모리 제약까지는 재현하지 않았다. 고령층 사용 성공률, 사기 판별 정확도와 피해 감소 효과를 추정할 수 없다.
+
+## 재현
+
+`web`에서 실행한다. 첫 시험 당시의 [1차](contact-first.mjs) · [2차](frozen-contact.mjs) · [3차](frozen-open.mjs) · [4차](frozen-closed.mjs) 규칙을 함께 보관한다. 기존판과 대조할 때는 git 이력이 필요하다. 현재 규칙으로 이미 본 자료를 돌린 값은 재검사다.
+
+```sh
+npm ci
+npm test
+node eval/score.mjs --closed --baseline
+node eval/score.mjs --closed --frozen
+node eval/score.mjs --closed
+npm run build:local
+npm install --no-save --package-lock=false playwright@1.62.1
+npm run test:ui
+node scripts/bench-photo.mjs
+node scripts/bench-photo.mjs dist src/signals.js eval/closed.json --bubbles
+```
+
+Chrome이 설치된 환경을 기준으로 한다. 운영체제·글꼴·브라우저에 따라 이미지 결과와 소요 시간이 달라질 수 있다. 결과 파일의 `source`는 단서를 판별한 파일, `build`는 실험에 사용한 index.html의 해시다. 모델은 [별도 해시](../models/)로 고정한다. `ms`는 해당 기기의 한 번 실행 시간이며 실제 사용자의 지연 시간 통계가 아니다.
+
+## 이전 회차의 합성 문자 검사
 
 공개 저장소 기준 커밋 `bde5238`에서 새 판별 코드를 열어 보지 않고 정한 합성 평가 기준이다. 사기 여부, 발신처의 진위, 실제 사용자의 판단 능력은 채점하지 않는다.
 
-## 공개판 검증 결과
+### 당시 공개판 검증 결과
 
 질문은 한국어 합성 문장이다. 별도 에이전트가 판별 코드와 결과를 열어보지 않고 과제를 작성했다. 실제 이용자나 독립 기관의 평가 자료가 아니다. 첫 실행 결과는 그대로 남겼다. 서로 다른 과제의 점수를 합산하거나 전후 개선율로 해석하지 않는다.
 

@@ -1,0 +1,124 @@
+{
+  "data": "db6ad10e67fb6a163b6b8778a5c4d7b76cbd5bc12a0a117cf027e236787ac698",
+  "bubbles": true,
+  "source": "43c20276411a2062ec7a9a73dd3dbac3b83b8f2d2055600431c409fc256a73d0",
+  "build": "bff017f9f2ad024d9875bb96926362f716ca570688a438fded28ca204cd218f8",
+  "legacy": 0,
+  "total": 12,
+  "exact": 10,
+  "correct": 7,
+  "results": [
+    {
+      "id": "PUBLIC-37",
+      "read": "내가 보낸 게 아닌데? 우리 얘기하는 동안\n에도 내 이름으로 메시지가 가네.",
+      "exact": true,
+      "flags": [],
+      "context": "unclear",
+      "correct": true,
+      "ms": 1066
+    },
+    {
+      "id": "PUBLIC-38",
+      "read": "폰이 고장 났으니 이 번호로 문자를 보내\n달라는 거였어요.",
+      "exact": true,
+      "flags": [
+        "contact"
+      ],
+      "context": "request",
+      "correct": true,
+      "ms": 1820
+    },
+    {
+      "id": "PUBLIC-39",
+      "read": "폰이 고장 나서 친구 폰으로 보냈다며 HRA\n번호로 문자 좀 달래.",
+      "exact": false,
+      "flags": [],
+      "context": "unclear",
+      "correct": false,
+      "ms": 1805
+    },
+    {
+      "id": "PUBLIC-40",
+      "read": "아무리 급하다고 해도 가족과 직접 통화해\n서 확인하기 전엔 송금하지 마세요.",
+      "exact": true,
+      "flags": [],
+      "context": "request",
+      "correct": true,
+      "ms": 1806
+    },
+    {
+      "id": "PUBLIC-41",
+      "read": "가족이 맞는지 평소에 알던 번호로 다시 걸\n어서 확인해 봐.",
+      "exact": true,
+      "flags": [],
+      "context": "request",
+      "correct": true,
+      "ms": 1821
+    },
+    {
+      "id": "PUBLIC-42",
+      "read": "누군지 맞혀 보라더니 그다음엔 새 번호로\n저장해 달래요.",
+      "exact": true,
+      "flags": [],
+      "context": "request",
+      "correct": false,
+      "ms": 1802
+    },
+    {
+      "id": "PUBLIC-43",
+      "read": "자녀가 번호를 HIRCH 02? 예전 번호로\n전화나 문자를 해 보세요.",
+      "exact": false,
+      "flags": [],
+      "context": "request",
+      "correct": true,
+      "ms": 1796
+    },
+    {
+      "id": "PUBLIC-44",
+      "read": "문자가 안 된다면서 새 번호를 알려 주고\n메신저로 답해 달래요.",
+      "exact": true,
+      "flags": [],
+      "context": "request",
+      "correct": false,
+      "ms": 1795
+    },
+    {
+      "id": "PUBLIC-45",
+      "read": "뭔가 이상하면 일단 끊고 알고 있던 번호로\n다시 전화해 봐요.",
+      "exact": true,
+      "flags": [],
+      "context": "unclear",
+      "correct": true,
+      "ms": 1796
+    },
+    {
+      "id": "PUBLIC-46",
+      "read": "원래 아시던 번호로 손주나 아이 부모에게\n직접 전화해 보세요.",
+      "exact": true,
+      "flags": [],
+      "context": "request",
+      "correct": true,
+      "ms": 1806
+    },
+    {
+      "id": "PUBLIC-47",
+      "read": "폰을 물에 빠뜨렸대요. 새 번호로 메신저에\n서 말 좀 걸어 달라는데요?",
+      "exact": true,
+      "flags": [],
+      "context": "unclear",
+      "correct": false,
+      "ms": 1853
+    },
+    {
+      "id": "PUBLIC-48",
+      "read": "욕실에서 폰이 망가졌대. 예전 번호를 지우\n고 지금 번호로 저장해 달라네.",
+      "exact": true,
+      "flags": [
+        "urgent"
+      ],
+      "context": "request",
+      "correct": false,
+      "ms": 1798
+    }
+  ]
+}

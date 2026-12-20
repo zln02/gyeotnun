@@ -1,0 +1,56 @@
+{
+  "dataset": "27853bda4b69b0fd127c280effc79daae209f9007c2ce030dc33fbc0e2fcda55",
+  "implementation": "7a3560c9939130980da598e8a353c50078064490fff52d754605006059fc742c",
+  "total": 10,
+  "confusion": {
+    "request": {
+      "request": 3,
+      "routine": 0,
+      "unclear": 1
+    },
+    "unclear": {
+      "request": 1,
+      "routine": 1,
+      "unclear": 4
+    }
+  },
+  "contexts": 7,
+  "sets": 9,
+  "errors": [],
+  "routine": {
+    "n": 0,
+    "falseAction": 0
+  },
+  "signals": {
+    "contact": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 1
+    }
+  },
+  "missed": [
+    {
+      "id": "PUBLIC-17",
+      "context": "request",
+      "expected": [
+        "contact"
+      ],
+      "observed": "unclear",
+      "signals": []
+    },
+    {
+      "id": "PUBLIC-20",
+      "context": "unclear",
+      "expected": [],
+      "observed": "routine",
+      "signals": []
+    },
+    {
+      "id": "PUBLIC-22",
+      "context": "unclear",
+      "expected": [],
+      "observed": "request",
+      "signals": []
+    }
+  ]
+}

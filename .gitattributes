@@ -1,0 +1,6 @@
+web/models/korean-v5.onnx binary
+web/models/korean-v5.txt binary
+web/models/*-license.txt -text -diff
+web/eval/*.json text eol=lf
+web/eval/*.mjs text eol=lf
+web/src/signals.js text eol=lf

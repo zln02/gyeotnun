@@ -15,6 +15,11 @@ const frames = [
     "가상 문자 연습에서 내 선택과 권장 행동을 비교하는 화면",
     "가상 문자로 연습하고, 내 선택과 권장 행동이 달랐다면 이유를 바로 확인할 수 있어요.",
   ],
+  [
+    "call",
+    "이전 연락처로 확인하는 방법과 통화 문장",
+    "‘새 번호로 연락하래요’를 고르면 전에 저장한 연락처로 확인하는 방법을 볼 수 있어요. 곁눈은 주소록을 읽거나 전화를 걸지 않아요.",
+  ],
 ];
 const buttons = [...document.querySelectorAll("button")],
   preview = document.querySelector("#preview");

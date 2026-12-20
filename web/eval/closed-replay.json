@@ -1,0 +1,40 @@
+{
+  "dataset": "db6ad10e67fb6a163b6b8778a5c4d7b76cbd5bc12a0a117cf027e236787ac698",
+  "implementation": "80ab164c9e69f94b6fbf0e3b11ff87c6f22b86a5e1e51f9b0bdf0f294c2b3e8a",
+  "total": 12,
+  "confusion": {
+    "routine": {
+      "request": 0,
+      "routine": 5,
+      "unclear": 1
+    },
+    "request": {
+      "request": 6,
+      "routine": 0,
+      "unclear": 0
+    }
+  },
+  "contexts": 11,
+  "sets": 12,
+  "errors": [],
+  "routine": {
+    "n": 6,
+    "falseAction": 0
+  },
+  "signals": {
+    "contact": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "missed": [
+    {
+      "id": "PUBLIC-37",
+      "context": "routine",
+      "expected": [],
+      "observed": "unclear",
+      "signals": []
+    }
+  ]
+}

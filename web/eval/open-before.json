@@ -1,0 +1,116 @@
+{
+  "dataset": "07c84a32275dba0434d758b1199e81d973745fae5f80915349d3d8a1f45b95c6",
+  "implementation": "43c20276411a2062ec7a9a73dd3dbac3b83b8f2d2055600431c409fc256a73d0",
+  "total": 14,
+  "confusion": {
+    "routine": {
+      "request": 6,
+      "routine": 0,
+      "unclear": 2
+    },
+    "request": {
+      "request": 6,
+      "routine": 0,
+      "unclear": 0
+    }
+  },
+  "contexts": 6,
+  "sets": 11,
+  "errors": [],
+  "routine": {
+    "n": 8,
+    "falseAction": 6
+  },
+  "signals": {
+    "contact": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 3
+    }
+  },
+  "missed": [
+    {
+      "id": "PUBLIC-23",
+      "context": "routine",
+      "expected": [],
+      "observed": "unclear",
+      "signals": []
+    },
+    {
+      "id": "PUBLIC-25",
+      "context": "routine",
+      "expected": [],
+      "observed": "request",
+      "signals": []
+    },
+    {
+      "id": "PUBLIC-26",
+      "context": "request",
+      "expected": [
+        "contact"
+      ],
+      "observed": "request",
+      "signals": []
+    },
+    {
+      "id": "PUBLIC-27",
+      "context": "routine",
+      "expected": [],
+      "observed": "request",
+      "signals": []
+    },
+    {
+      "id": "PUBLIC-28",
+      "context": "request",
+      "expected": [
+        "contact"
+      ],
+      "observed": "request",
+      "signals": []
+    },
+    {
+      "id": "PUBLIC-29",
+      "context": "routine",
+      "expected": [],
+      "observed": "request",
+      "signals": []
+    },
+    {
+      "id": "PUBLIC-31",
+      "context": "routine",
+      "expected": [],
+      "observed": "unclear",
+      "signals": []
+    },
+    {
+      "id": "PUBLIC-32",
+      "context": "request",
+      "expected": [
+        "contact"
+      ],
+      "observed": "request",
+      "signals": []
+    },
+    {
+      "id": "PUBLIC-33",
+      "context": "routine",
+      "expected": [],
+      "observed": "request",
+      "signals": []
+    },
+    {
+      "id": "PUBLIC-35",
+      "context": "routine",
+      "expected": [],
+      "observed": "request",
+      "signals": []
+    },
+    {
+      "id": "PUBLIC-36",
+      "context": "routine",
+      "expected": [],
+      "observed": "request",
+      "signals": []
+    }
+  ]
+}

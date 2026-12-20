@@ -20,6 +20,7 @@ const base = '/gyeotnun/'
 const address = 'http://' + authority + base
 const dist = fileURLToPath(new URL('../dist', import.meta.url))
 const mime = {
+  '.mjs':'text/javascript; charset=utf-8','.onnx':'application/octet-stream',
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.txt': 'text/plain; charset=utf-8',
   '.webmanifest': 'application/manifest+json',

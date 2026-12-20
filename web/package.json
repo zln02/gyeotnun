@@ -26,6 +26,7 @@
     "@tesseract.js-data/eng": "1.0.0",
     "@tesseract.js-data/kor": "1.0.0",
     "lucide-react": "1.94.0",
+    "onnxruntime-web": "1.23.2",
     "pretendard": "1.3.9",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

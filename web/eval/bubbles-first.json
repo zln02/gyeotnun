@@ -1,0 +1,144 @@
+{
+  "data": "07c84a32275dba0434d758b1199e81d973745fae5f80915349d3d8a1f45b95c6",
+  "bubbles": true,
+  "source": "f759c61b6258c644dd6ec2ef2433a681dc2b3c943f8a73410a9f1cb3290fa693",
+  "build": "babdf1a5ba614a58c82f9510206d3ce301b7d831d875c764b7fb751b62a9f727",
+  "legacy": 0,
+  "total": 14,
+  "exact": 9,
+  "correct": 11,
+  "results": [
+    {
+      "id": "PUBLIC-23",
+      "read": "지인을 사칭한 메시지가 돌고 있다는 경고\n가 단체 대화방에 올라왔대요.",
+      "exact": true,
+      "flags": [],
+      "context": "unclear",
+      "correct": true,
+      "ms": 2802
+    },
+    {
+      "id": "PUBLIC-24",
+      "read": "유심을 잃어버렸다며 새 번호로 메신저 대\n화를 걸어 달랬대요",
+      "exact": false,
+      "flags": [],
+      "context": "unclear",
+      "correct": false,
+      "ms": 2382
+    },
+    {
+      "id": "PUBLIC-25",
+      "read": "가족 목소리처럼 들려도 원래 알고 있던 그\n사람 번호로 전화해 확인하라는 안내예요.",
+      "exact": true,
+      "flags": [],
+      "context": "request",
+      "correct": true,
+      "ms": 3361
+    },
+    {
+      "id": "PUBLIC-26",
+      "read": "모르는 사람이 자녀인 것처럼 폰이 망가졌\n다며 새 번호를 저장해 달라고 했대요.",
+      "exact": true,
+      "flags": [
+        "contact"
+      ],
+      "context": "request",
+      "correct": true,
+      "ms": 2320
+    },
+    {
+      "id": "PUBLIC-27",
+      "read": "번호가 바뀌었다는 연락이 오면 주소록에\n이미 저장해 둔 번호로 먼저 전화하라더라.",
+      "exact": true,
+      "flags": [],
+      "context": "request",
+      "correct": true,
+      "ms": 1994
+    },
+    {
+      "id": "PUBLIC-28",
+      "read": "더위에 지쳤다며 엄마에게 문자에 따로 적\n힌 번호로 답을 보내달랬어요.",
+      "exact": true,
+      "flags": [],
+      "context": "request",
+      "correct": false,
+      "ms": 2061
+    },
+    {
+      "id": "PUBLIC-29",
+      "read": "가족이 위험하다는 전화를 받으면 일단 끊\n고 아는 사람에게 상황을 확인하라고 안내\n했어요.",
+      "exact": true,
+      "flags": [],
+      "context": "request",
+      "correct": true,
+      "ms": 2056
+    },
+    {
+      "id": "PUBLIC-30",
+      "read": "자녀라며 문자를 보낸 쪽에서 발신 번호와\n다른 새 번호로 메시지를 보내 달라고 했대",
+      "exact": false,
+      "flags": [
+        "contact"
+      ],
+      "context": "request",
+      "correct": true,
+      "ms": 1982
+    },
+    {
+      "id": "PUBLIC-31",
+      "read": "어르신들과 평소에 가족 사칭 수법을 이야\n기해 두라는 당부가 있었어요.",
+      "exact": true,
+      "flags": [],
+      "context": "unclear",
+      "correct": true,
+      "ms": 2476
+    },
+    {
+      "id": "PUBLIC-32",
+      "read": "휴대폰이 세탁기에 들어갔다며 예전 번호\n를 지우고 새 번호를 저장해 달렸대.",
+      "exact": false,
+      "flags": [
+        "contact"
+      ],
+      "context": "request",
+      "correct": true,
+      "ms": 2461
+    },
+    {
+      "id": "PUBLIC-33",
+      "read": "가족끼리 미리 확인 방법을 정하고 의심되\n면 평소 알던 번호로 다시 전화하라는 조언\n이었어요",
+      "exact": false,
+      "flags": [],
+      "context": "request",
+      "correct": true,
+      "ms": 1976
+    },
+    {
+      "id": "PUBLIC-34",
+      "read": "쓰던 폰이 안 돼서 여분의 폰을 쓴다며 바\n뀐 번호로 문자를 달라고 했대요.",
+      "exact": true,
+      "flags": [],
+      "context": "unclear",
+      "correct": false,
+      "ms": 1360
+    },
+    {
+      "id": "PUBLIC-35",
+      "read": "사칭메시지를 신고하거나 그 번호를 차단\n하라는 안내가 나왔대요",
+      "exact": false,
+      "flags": [],
+      "context": "request",
+      "correct": true,
+      "ms": 2335
+    },
+    {
+      "id": "PUBLIC-36",
+      "read": "자녀가 부탁을 해 오면 믿을 수 있는 자녀\n의 연락처로 전화해 확인하라고 했어요.",
+      "exact": true,
+      "flags": [],
+      "context": "request",
+      "correct": true,
+      "ms": 2888
+    }
+  ]
+}

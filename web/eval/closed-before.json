@@ -1,0 +1,111 @@
+{
+  "dataset": "db6ad10e67fb6a163b6b8778a5c4d7b76cbd5bc12a0a117cf027e236787ac698",
+  "implementation": "43c20276411a2062ec7a9a73dd3dbac3b83b8f2d2055600431c409fc256a73d0",
+  "total": 12,
+  "confusion": {
+    "routine": {
+      "request": 3,
+      "routine": 1,
+      "unclear": 2
+    },
+    "request": {
+      "request": 5,
+      "routine": 0,
+      "unclear": 1
+    }
+  },
+  "contexts": 6,
+  "sets": 8,
+  "errors": [],
+  "routine": {
+    "n": 6,
+    "falseAction": 3
+  },
+  "signals": {
+    "contact": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 4
+    },
+    "urgent": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 0
+    }
+  },
+  "missed": [
+    {
+      "id": "PUBLIC-37",
+      "context": "routine",
+      "expected": [],
+      "observed": "unclear",
+      "signals": []
+    },
+    {
+      "id": "PUBLIC-41",
+      "context": "routine",
+      "expected": [],
+      "observed": "request",
+      "signals": []
+    },
+    {
+      "id": "PUBLIC-42",
+      "context": "request",
+      "expected": [
+        "contact"
+      ],
+      "observed": "request",
+      "signals": []
+    },
+    {
+      "id": "PUBLIC-43",
+      "context": "routine",
+      "expected": [],
+      "observed": "request",
+      "signals": []
+    },
+    {
+      "id": "PUBLIC-44",
+      "context": "request",
+      "expected": [
+        "contact"
+      ],
+      "observed": "request",
+      "signals": []
+    },
+    {
+      "id": "PUBLIC-45",
+      "context": "routine",
+      "expected": [],
+      "observed": "unclear",
+      "signals": []
+    },
+    {
+      "id": "PUBLIC-46",
+      "context": "routine",
+      "expected": [],
+      "observed": "request",
+      "signals": []
+    },
+    {
+      "id": "PUBLIC-47",
+      "context": "request",
+      "expected": [
+        "contact"
+      ],
+      "observed": "unclear",
+      "signals": []
+    },
+    {
+      "id": "PUBLIC-48",
+      "context": "request",
+      "expected": [
+        "contact"
+      ],
+      "observed": "request",
+      "signals": [
+        "urgent"
+      ]
+    }
+  ]
+}

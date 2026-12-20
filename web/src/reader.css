@@ -1617,3 +1617,80 @@ mark {
 .compose {
   scroll-margin-top: 12px;
 }
+
+.quickStart {
+  width: 100%;
+  background: var(--tint);
+  color: var(--green);
+  min-height: 56px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--green) 25%, var(--tint));
+  padding: 12px 16px;
+  margin: 0 0 14px;
+  justify-content: flex-start;
+  gap: 12px;
+  text-align: left;
+  font-size: 1.1em;
+}
+.quickStart:hover {
+  border-color: var(--primary);
+}
+.quickStart svg:last-child,
+.quick .choices button svg:last-child {
+  margin-left: auto;
+}
+.quick .choices button {
+  justify-content: flex-start;
+  gap: 12px;
+  min-height: 60px;
+  margin-top: 10px;
+}
+.quick .choices button svg:first-child {
+  color: var(--green);
+}
+.quick .choices .urgentChoice,
+.quick .choices .urgentChoice svg:first-child {
+  color: var(--red);
+  background: var(--warm);
+}
+.quick > .back,
+.quick > .primary {
+  width: 100%;
+  margin: 12px 0 0;
+}
+.callScript {
+  padding: 16px 18px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  border-radius: 16px;
+  color: var(--green);
+  background: var(--tint);
+  margin: 14px 0;
+}
+.callScript svg {
+  margin-top: 3px;
+  flex: none;
+}
+.callScript p,
+.also {
+  margin: 4px 0 0;
+  font-size: 1.18em;
+  font-weight: 730;
+  color: var(--ink);
+}
+.also {
+  margin-top: 12px;
+}
+.rehearse {
+  font-weight: 720;
+  color: var(--red);
+  margin: 12px 0;
+}
+@media (max-width: 430px) {
+  .quickStart {
+    font-size: 1.04em;
+    padding: 10px 13px;
+    gap: 8px;
+  }
+}

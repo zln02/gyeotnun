@@ -1,0 +1,168 @@
+[
+  {
+    "id": "PUBLIC-23",
+    "text": "지인을 사칭한 메시지가 돌고 있다는 경고가 단체 대화방에 올라왔대요.",
+    "expected": [],
+    "context": "routine",
+    "why": "출처 일부를 한국어 간접화법으로 재구성함(원문 미인용). 실제 단체방에서 사칭 피해를 예방하려고 지인들에게 소식을 공유한 장면이다.",
+    "sourceTitle": "대한민국 정책브리핑 · 메신저피싱을 받아 본 정책기자의 경험",
+    "sourceUrl": "https://www.korea.kr/news/policyNewsView.do?newsId=148855724",
+    "sourceDate": "2018-11-26",
+    "kind": "real-event"
+  },
+  {
+    "id": "PUBLIC-24",
+    "text": "유심을 잃어버렸다며 새 번호로 메신저 대화를 걸어 달랬대요.",
+    "expected": [
+      "contact"
+    ],
+    "context": "request",
+    "why": "출처 일부를 한국어 간접화법으로 재구성함(원문 미인용). 프랑스어 자료의 수법 설명에서 부모에게 새 번호를 알려 주고 메신저로 연락해 달라는 대목을 옮겼다. 최초 게시일 기준이다.",
+    "sourceTitle": "프랑스 Cybermalveillance.gouv.fr · 자녀 휴대전화 문제를 구실로 한 사칭 경보",
+    "sourceUrl": "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/escroquerie-enfant-probleme-telephone-coucou-papa-maman",
+    "sourceDate": "2023-12-05",
+    "kind": "illustration"
+  },
+  {
+    "id": "PUBLIC-25",
+    "text": "가족 목소리처럼 들려도 원래 알고 있던 그 사람 번호로 전화해 확인하라는 안내예요.",
+    "expected": [],
+    "context": "routine",
+    "why": "출처 일부를 한국어 간접화법으로 재구성함(원문 미인용). 영어 자료의 확인 방법은 이미 알고 있는 본인 번호로 통화하는 것이다.",
+    "sourceTitle": "미국 연방거래위원회 · 가족의 긴급 상황을 꾸민 음성 사칭 소비자 경보",
+    "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes",
+    "sourceDate": "2023-03-20",
+    "kind": "illustration"
+  },
+  {
+    "id": "PUBLIC-26",
+    "text": "모르는 사람이 자녀인 것처럼 폰이 망가졌다며 새 번호를 저장해 달라고 했대요.",
+    "expected": [
+      "contact"
+    ],
+    "context": "request",
+    "why": "출처 일부를 한국어 간접화법으로 재구성함(원문 미인용). 영어 보도에서 부모에게 온 첫 문자에 새 연락처를 저장해 달라는 요청이 있었다.",
+    "sourceTitle": "호주 ABC News · 자녀 사칭 문자를 받은 부모 인터뷰",
+    "sourceUrl": "https://www.abc.net.au/news/2023-03-13/scambaiting-how-does-it-work-and-what-are-the-benefits-or-risks/102026518",
+    "sourceDate": "2023-03-13",
+    "kind": "real-event"
+  },
+  {
+    "id": "PUBLIC-27",
+    "text": "번호가 바뀌었다는 연락이 오면 주소록에 이미 저장해 둔 번호로 먼저 전화하라더라.",
+    "expected": [],
+    "context": "routine",
+    "why": "출처 일부를 한국어 간접화법으로 재구성함(원문 미인용). 영어 권고에서 원래 저장된 번호가 계속 쓰이는지 직접 확인하도록 안내했다.",
+    "sourceTitle": "호주 Scamwatch · 가족 사칭 메시지 급증 관련 소비자 경보",
+    "sourceUrl": "https://www.scamwatch.gov.au/about-us/news-and-alerts/accc-warning-of-suspicious-messages-as-%E2%80%9Chi-mum%E2%80%9D-scams-spike",
+    "sourceDate": "2022-08-23",
+    "kind": "illustration"
+  },
+  {
+    "id": "PUBLIC-28",
+    "text": "더위에 지쳤다며 엄마에게 문자에 따로 적힌 번호로 답을 보내 달랬어요.",
+    "expected": [
+      "contact"
+    ],
+    "context": "request",
+    "why": "출처 일부를 한국어 간접화법으로 재구성함(원문 미인용). 경보의 영문 예시에서 별도로 지정한 번호로 문자 회신을 요청한 대목이다. 날짜는 공공기관이 게시한 자료의 파일명 기준이다.",
+    "sourceTitle": "영국 켄트 경찰 · Kent Fraud Alert System, 가족 사칭 문자 재발 경보",
+    "sourceUrl": "https://mardenkent-pc.gov.uk/wp-content/uploads/2026/07/Kent-Fraud-Alert-Information-9th-July-2026.pdf",
+    "sourceDate": "2026-07-09",
+    "kind": "illustration"
+  },
+  {
+    "id": "PUBLIC-29",
+    "text": "가족이 위험하다는 전화를 받으면 일단 끊고 아는 사람에게 상황을 확인하라고 안내했어요.",
+    "expected": [],
+    "context": "routine",
+    "why": "출처 일부를 한국어 간접화법으로 재구성함(원문 미인용). 지인 사칭 대응 수칙에서 통화를 끝내고 잘 아는 사람에게 따로 사실을 확인하도록 했다.",
+    "sourceTitle": "금융위원회 · 온 가족이 모인 설 명절, 보이스피싱 예방 행동수칙을 기억하세요!",
+    "sourceUrl": "https://www.fsc.go.kr/po010101/86250",
+    "sourceDate": "2026-02-10",
+    "kind": "illustration"
+  },
+  {
+    "id": "PUBLIC-30",
+    "text": "자녀라며 문자를 보낸 쪽에서 발신 번호와 다른 새 번호로 메시지를 보내 달라고 했대요.",
+    "expected": [
+      "contact"
+    ],
+    "context": "request",
+    "why": "출처 일부를 한국어 간접화법으로 재구성함(원문 미인용). 영어 경보에 발신 번호와 연락을 요구하는 번호가 서로 다를 수 있다고 명시돼 있다.",
+    "sourceTitle": "호주 Scamwatch · 자녀인 척하는 사기 문자 경보",
+    "sourceUrl": "https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-scammers-pretending-to-be-your-child",
+    "sourceDate": "2026-12-15",
+    "kind": "illustration"
+  },
+  {
+    "id": "PUBLIC-31",
+    "text": "어르신들과 평소에 가족 사칭 수법을 이야기해 두라는 당부가 있었어요.",
+    "expected": [],
+    "context": "routine",
+    "why": "출처 일부를 한국어 간접화법으로 재구성함(원문 미인용). 영어 안내에서 가족과 함께 예방 수칙을 알아 두도록 권했다. 별도의 연락처를 제공하지 않았다.",
+    "sourceTitle": "뉴질랜드 경찰 · 웰링턴 지역 메신저 사칭 주의 안내",
+    "sourceUrl": "https://www.police.govt.nz/news/release/wellington-police-warn-whatapp-scam",
+    "sourceDate": "2024-05-17",
+    "kind": "illustration"
+  },
+  {
+    "id": "PUBLIC-32",
+    "text": "휴대폰이 세탁기에 들어갔다며 예전 번호를 지우고 새 번호를 저장해 달랬대.",
+    "expected": [
+      "contact"
+    ],
+    "context": "request",
+    "why": "출처 일부를 한국어 간접화법으로 재구성함(원문 미인용). 독일어 자료의 첫 소비자 제보에서 기존 연락처를 새 번호로 교체해 달라는 내용이 확인된다. 문서에 표시된 갱신일 기준이다.",
+    "sourceTitle": "독일 소비자센터 · 메신저와 문자를 이용한 자녀 사칭 주의",
+    "sourceUrl": "https://www.verbraucherzentrale.de/wissen/digitale-welt/mobilfunk-und-festnetz/hallo-mama-hallo-papa-betrugsversuche-ueber-whatsapp-und-sms-72910",
+    "sourceDate": "2026-12-14",
+    "kind": "real-event"
+  },
+  {
+    "id": "PUBLIC-33",
+    "text": "가족끼리 미리 확인 방법을 정하고 의심되면 평소 알던 번호로 다시 전화하라는 조언이었어요.",
+    "expected": [],
+    "context": "routine",
+    "why": "출처 일부를 한국어 간접화법으로 재구성함(원문 미인용). 기사에서 가족 간의 확인 방법을 미리 정하고, 알고 있던 연락처로 확인하라고 권했다.",
+    "sourceTitle": "아이티데일리 · 추석 연휴 사칭 피해 예방 보도",
+    "sourceUrl": "https://www.itdaily.kr/news/articleView.html?idxno=241812",
+    "sourceDate": "2026-09-24",
+    "kind": "illustration"
+  },
+  {
+    "id": "PUBLIC-34",
+    "text": "쓰던 폰이 안 돼서 여분의 폰을 쓴다며 바뀐 번호로 문자를 달라고 했대요.",
+    "expected": [
+      "contact"
+    ],
+    "context": "request",
+    "why": "출처 일부를 한국어 간접화법으로 재구성함(원문 미인용). 영어 기사의 도입 예시가 기존 폰의 문제를 이유로 새 번호로 문자를 보내 달라고 했다.",
+    "sourceTitle": "호주 시드니공과대학교 · 가족 사칭 사기를 다룬 해설 기사",
+    "sourceUrl": "https://www.uts.edu.au/news/2025/04/everything-you-thought-you-knew-about-scams-is-wrong",
+    "sourceDate": "2025-04-08",
+    "kind": "illustration"
+  },
+  {
+    "id": "PUBLIC-35",
+    "text": "사칭 메시지를 신고하거나 그 번호를 차단하라는 안내가 나왔대요.",
+    "expected": [],
+    "context": "routine",
+    "why": "출처 일부를 한국어 간접화법으로 재구성함(원문 미인용). 영문 안내의 신고와 차단 수칙을 옮겼다. 상대방에게 다시 연락하는 행동이 없다.",
+    "sourceTitle": "영국 에이번서머싯 경찰 · 메신저 사칭 피해 예방 안내",
+    "sourceUrl": "https://www.avonandsomerset.police.uk/news/2022/03/phone-users-urged-to-be-aware-of-fake-whatsapp-message-scam/",
+    "sourceDate": "2022-03-08",
+    "kind": "illustration"
+  },
+  {
+    "id": "PUBLIC-36",
+    "text": "자녀가 부탁을 해 오면 믿을 수 있는 자녀의 연락처로 전화해 확인하라고 했어요.",
+    "expected": [],
+    "context": "routine",
+    "why": "출처 일부를 한국어 간접화법으로 재구성함(원문 미인용). 영어 자료의 두 번째 항목에서 가족 본인의 신뢰할 수 있는 번호로 부탁의 진위를 확인하도록 했다.",
+    "sourceTitle": "영국 소비자단체 Which? · 주의해야 할 문자 사기 다섯 가지",
+    "sourceUrl": "https://www.which.co.uk/news/article/five-text-message-scams-to-watch-out-for-aCGIh9K6Bjjg",
+    "sourceDate": "2026-07-30",
+    "kind": "illustration"
+  }
+]

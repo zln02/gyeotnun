@@ -1,7 +1,7 @@
 import { createRequire } from "node:module";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || "playwright");
 const hosted = process.argv.includes("--published");
@@ -217,6 +217,45 @@ try {
       }
     };
     await scan("home");
+    await vp(320, 568);
+    const direct = btn("문자 입력 없이 상황 고르기");
+    const rect = await direct.boundingBox();
+    assert(rect && rect.y + rect.height + 68 < 568);
+    await direct.click();
+    await scan("shortcut");
+    await vp(390, 844);
+    await shot("shortcut");
+    await act("새 번호로 연락하래요");
+    assert.match(await page.locator("main h1").innerText(), /답하지 마세요/);
+    assert.match(await page.locator("main .sub").innerText(), /전에 저장/);
+    assert.equal(await page.locator("main a[href]").count(), 0);
+    await shot("safe-call");
+    await scan("contactAction");
+    await act("다른 상황 고르기");
+    for (const option of [
+      "돈을 보내 달래요",
+      "인증번호나 신분증을 달래요",
+      "앱을 깔거나 허용하래요",
+      "문자 속 주소를 누르래요",
+      "무슨 뜻인지 모르겠어요",
+    ]) {
+      await act(option);
+      assert((await page.locator("main .sub").innerText()).includes("세요"));
+      await act("다른 상황 고르기");
+    }
+    await act("문자 입력으로 돌아가기");
+    await go("?study=1");
+    await page.locator("#sms").fill("새 번호로 연락해 주세요.");
+    await act("문자 확인하기");
+    assert.match(await page.locator("main h1").innerText(), /답하지 마세요/);
+    await act("긴급 도움");
+    assert.equal(await page.locator("a:not(.skip)").count(), 0);
+    await act("닫기");
+    await act("아직 안 했어요");
+    await act("다음 행동 보기");
+    assert.equal(await page.locator("input[type=checkbox],a:not(.skip)").count(), 0);
+    await go();
+    await vp(390, 844);
     await vp(1440, 950);
     await shot("desktop");
     await vp(390, 844);
@@ -396,8 +435,48 @@ try {
     entries.length >= 12 &&
       entries.every((u) => u.startsWith(base) && !u.includes("?") && !u.includes("team-main")),
   );
+  assert(
+    entries.some((u) => u.endsWith("/ocr/korean-v5.onnx")),
+    "한국어 인식기 캐시 누락",
+  );
+  assert(!entries.some((u) => u.endsWith("/ocr/worker.min.js")), "기본 시험에서 예비 도구로 전환됨");
+  // Offline replay of published, anonymized test cases. No SMS is sent or phone call made.
+  await go();
+  await vp(360, 740);
+  await page.context().setOffline(true);
+  const cases = JSON.parse(readFileSync(new URL("../eval/closed.json", import.meta.url)));
+  const images = JSON.parse(readFileSync(new URL("../eval/closed-img-replay.json", import.meta.url)));
+  for (const [i, row] of cases.entries()) {
+    assert.equal(row.id, images.results[i].id);
+    for (const input of [row.text, images.results[i].read]) {
+      await page.locator("#sms").fill(input);
+      await act("문자 확인하기");
+      const title = await page.locator("main h1").innerText();
+      if (row.expected.includes("contact")) {
+        assert.match(title, /답하지 마세요/);
+        assert.match(await page.locator("main .sub").innerText(), /전에 저장한 번호/);
+      } else assert.doesNotMatch(title, /새 번호나 대화방/);
+      assert.doesNotMatch(title, /안전합니다|사기입니다/);
+      assert.equal(await page.locator('main a[href^="tel:"]').count(), 0);
+      await act("수정하기");
+    }
+  }
+  console.log("offline UI actions", cases.length, "texts + OCR transcripts");
+  await page.context().setOffline(false);
+  await go("evidence.html");
+  await vp(360, 790);
+  const count = await page.locator("details").count();
+  assert(count > 0);
+  await page.locator("summary").first().click();
+  await shot("evidence");
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  const failed = await page.locator(".bad").count();
+  await page.locator("#miss").check();
+  assert.equal(await page.locator("details:visible").count(), failed);
+  await go("study.html");
+  assert.equal(await page.locator('a[href^="tel:"]').count(), 0);
   await go("showcase.html");
-  for (const label of ["입력", "단서", "행동", "연습"]) {
+  for (const label of ["입력", "단서", "행동", "연습", "확인 전화"]) {
     await act(label);
     await page.locator("#preview").evaluate((img) => img.decode());
     assert.equal(await btn(label).getAttribute("aria-pressed"), "true");

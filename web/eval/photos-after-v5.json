@@ -1,0 +1,325 @@
+{
+  "data": "99ee736edd22f3b51290a1cd503cf0211245ac071bbfb9b59557ee3e24a2f0c7",
+  "source": "9f06efc16a2023cb7d054ffdc9082651ce4ebd304edf35bf1f0094bcd2a27250",
+  "build": "f39622fe91800e97c8c135cdb15b3f823feeb8eecd3018aae0518e44cc911aed",
+  "legacy": 12,
+  "total": 24,
+  "exact": 23,
+  "correct": 16,
+  "results": [
+    {
+      "id": "old-1",
+      "read": "도서관 예약이 완료되었습니다.",
+      "exact": true,
+      "flags": [],
+      "ms": 816
+    },
+    {
+      "id": "old-2",
+      "read": "도서관 예약이 완료되었습니다.",
+      "exact": true,
+      "flags": [],
+      "ms": 791
+    },
+    {
+      "id": "old-3",
+      "read": "도서관 예약이 완료되었습니다.",
+      "exact": true,
+      "flags": [],
+      "ms": 1800
+    },
+    {
+      "id": "old-4",
+      "read": "가상 문자입니다.새 번호로 연락해 주세요.",
+      "exact": true,
+      "flags": [
+        "contact"
+      ],
+      "ms": 1820
+    },
+    {
+      "id": "old-5",
+      "read": "가상 문자입니다.새 번호로 연락해 주세요.",
+      "exact": true,
+      "flags": [
+        "contact"
+      ],
+      "ms": 818
+    },
+    {
+      "id": "old-6",
+      "read": "가상 문자입니다.새 번호로 연락해 주세요.",
+      "exact": true,
+      "flags": [
+        "contact"
+      ],
+      "ms": 1808
+    },
+    {
+      "id": "old-7",
+      "read": "연습용 앱 설치를 요청합니다.",
+      "exact": true,
+      "flags": [
+        "app"
+      ],
+      "ms": 1793
+    },
+    {
+      "id": "old-8",
+      "read": "연습용 앱 설치를 요청합니다.",
+      "exact": true,
+      "flags": [
+        "app"
+      ],
+      "ms": 1805
+    },
+    {
+      "id": "old-9",
+      "read": "연습용 앱 설치를 요청합니다.",
+      "exact": true,
+      "flags": [
+        "app"
+      ],
+      "ms": 1805
+    },
+    {
+      "id": "old-10",
+      "read": "택배 안내 https://parcel.invalid",
+      "exact": true,
+      "flags": [
+        "link"
+      ],
+      "ms": 1802
+    },
+    {
+      "id": "old-11",
+      "read": "택배 안내 https://parcel.invalid",
+      "exact": true,
+      "flags": [
+        "link"
+      ],
+      "ms": 1802
+    },
+    {
+      "id": "old-12",
+      "read": "택배 안내 https://parcel.invalid",
+      "exact": true,
+      "flags": [
+        "link"
+      ],
+      "ms": 1798
+    },
+    {
+      "id": "PHOTO-001",
+      "read": "역할극 연습에서 원격 조작을 허용해 달라는 말이 나옵니다",
+      "exact": true,
+      "flags": [
+        "app"
+      ],
+      "correct": true,
+      "ms": 1799
+    },
+    {
+      "id": "PHOTO-002",
+      "read": "연습 중에 원격제어\n승인 요구가 나옵니다",
+      "exact": true,
+      "flags": [],
+      "correct": false,
+      "ms": 1802
+    },
+    {
+      "id": "PHOTO-003",
+      "read": "연습용 퀴즈 앱 설치가 끝났습니다",
+      "exact": true,
+      "flags": [],
+      "correct": true,
+      "ms": 1800
+    },
+    {
+      "id": "PHOTO-004",
+      "read": "가상 협동 놀이에서 다른 전화번호로\n다시 걸어 달라고 합니다",
+      "exact": true,
+      "flags": [
+        "contact"
+      ],
+      "correct": true,
+      "ms": 1804
+    },
+    {
+      "id": "PHOTO-005",
+      "read": "시범 대화에선 다른 메신저로 옮기자고 해요",
+      "exact": true,
+      "flags": [
+        "contact"
+      ],
+      "correct": true,
+      "ms": 1795
+    },
+    {
+      "id": "PHOTO-006",
+      "read": "연습기기에서원격제어\n기능을 겠어요",
+      "exact": false,
+      "flags": [],
+      "correct": true,
+      "ms": 1794
+    },
+    {
+      "id": "PHOTO-007",
+      "read": "역할 카드에 새 그림 앱을 설치해야 한다는 내용이 나와요",
+      "exact": true,
+      "flags": [
+        "app"
+      ],
+      "correct": true,
+      "ms": 1814
+    },
+    {
+      "id": "PHOTO-008",
+      "read": "모의 실습에서는 단체 채팅방 대신\n개인 대화방으로 오라고 해요",
+      "exact": true,
+      "flags": [],
+      "correct": false,
+      "ms": 1804
+    },
+    {
+      "id": "PHOTO-009",
+      "read": "가상 수업에서 장난감 시계 어플 설치를 요청합니다",
+      "exact": true,
+      "flags": [
+        "app"
+      ],
+      "correct": true,
+      "ms": 1802
+    },
+    {
+      "id": "PHOTO-010",
+      "read": "가상 대화에서 새로 만든\n방으로 옮겨 달라고 합니다",
+      "exact": true,
+      "flags": [],
+      "correct": false,
+      "ms": 1797
+    },
+    {
+      "id": "PHOTO-011",
+      "read": "연습 중 모르는 번호로 연락을 달래요",
+      "exact": true,
+      "flags": [],
+      "correct": false,
+      "ms": 1795
+    },
+    {
+      "id": "PHOTO-012",
+      "read": "시범 수업의 안전 규칙은 원격\n조작을 허용하지 않는 것입니다",
+      "exact": true,
+      "flags": [],
+      "correct": true,
+      "ms": 1804
+    },
+    {
+      "id": "PHOTO-013",
+      "read": "실습 과제는 다른 채팅방으로 이동하기",
+      "exact": true,
+      "flags": [
+        "contact"
+      ],
+      "correct": true,
+      "ms": 1805
+    },
+    {
+      "id": "PHOTO-014",
+      "read": "모의 과제는 원격\n제어 허용하기",
+      "exact": true,
+      "flags": [],
+      "correct": false,
+      "ms": 1804
+    },
+    {
+      "id": "PHOTO-015",
+      "read": "가상 반의 연락처는 그대로예요",
+      "exact": true,
+      "flags": [],
+      "correct": true,
+      "ms": 1804
+    },
+    {
+      "id": "PHOTO-016",
+      "read": "모의 전화 대화 기록 중에\n낯선 번호에 관해서는",
+      "exact": true,
+      "flags": [],
+      "correct": true,
+      "ms": 1803
+    },
+    {
+      "id": "PHOTO-017",
+      "read": "실습지에 학습 앱을 깔아 달라고 쓰여 있어요",
+      "exact": true,
+      "flags": [
+        "app"
+      ],
+      "correct": true,
+      "ms": 1805
+    },
+    {
+      "id": "PHOTO-018",
+      "read": "실습에서 새 번호로\n전화를 걸 필요가 없어요",
+      "exact": true,
+      "flags": [],
+      "correct": true,
+      "ms": 1804
+    },
+    {
+      "id": "PHOTO-019",
+      "read": "가상 과제는 단어 앱 설치입니다",
+      "exact": true,
+      "flags": [
+        "app"
+      ],
+      "correct": true,
+      "ms": 1808
+    },
+    {
+      "id": "PHOTO-020",
+      "read": "연습에 쓴 채팅방을 다른\n방으로 옮기는 일은 끝났어요",
+      "exact": true,
+      "flags": [],
+      "correct": true,
+      "ms": 1807
+    },
+    {
+      "id": "PHOTO-021",
+      "read": "체험판은 새 앱 설치 없이 이용할 수 있습니다",
+      "exact": true,
+      "flags": [
+        "app"
+      ],
+      "correct": false,
+      "ms": 1816
+    },
+    {
+      "id": "PHOTO-022",
+      "read": "가상 과제는 새\n번호로 전화하기",
+      "exact": true,
+      "flags": [],
+      "correct": false,
+      "ms": 806
+    },
+    {
+      "id": "PHOTO-023",
+      "read": "연습생 역할은 새 연락처로 답을 보내라는 부탁을 받아요",
+      "exact": true,
+      "flags": [
+        "contact"
+      ],
+      "correct": true,
+      "ms": 2462
+    },
+    {
+      "id": "PHOTO-024",
+      "read": "훈련 문항은 원격 제어에\n동의를 부탁하는 내용이에요",
+      "exact": true,
+      "flags": [],
+      "correct": false,
+      "ms": 1341
+    }
+  ]
+}

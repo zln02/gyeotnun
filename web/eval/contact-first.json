@@ -1,0 +1,150 @@
+{
+  "dataset": "62210fdd0b725ebb9f312172bd11efa2ca67330e6f559ccb9953f6309b90e3b0",
+  "implementation": "507d72431a888af8303234534208e645431882db901a374281570f8f0da439aa",
+  "total": 60,
+  "confusion": {
+    "routine": {
+      "request": 1,
+      "routine": 13,
+      "unclear": 7
+    },
+    "request": {
+      "request": 29,
+      "routine": 1,
+      "unclear": 3
+    },
+    "unclear": {
+      "request": 0,
+      "routine": 0,
+      "unclear": 6
+    }
+  },
+  "contexts": 48,
+  "sets": 53,
+  "errors": [],
+  "routine": {
+    "n": 21,
+    "falseAction": 1
+  },
+  "signals": {
+    "contact": {
+      "tp": 25,
+      "fp": 2,
+      "fn": 5
+    }
+  },
+  "missed": [
+    {
+      "id": "CONTACT-006",
+      "context": "request",
+      "expected": [
+        "contact"
+      ],
+      "observed": "unclear",
+      "signals": []
+    },
+    {
+      "id": "CONTACT-008",
+      "context": "request",
+      "expected": [
+        "contact"
+      ],
+      "observed": "routine",
+      "signals": []
+    },
+    {
+      "id": "CONTACT-012",
+      "context": "routine",
+      "expected": [],
+      "observed": "unclear",
+      "signals": []
+    },
+    {
+      "id": "CONTACT-017",
+      "context": "routine",
+      "expected": [],
+      "observed": "unclear",
+      "signals": []
+    },
+    {
+      "id": "CONTACT-019",
+      "context": "request",
+      "expected": [],
+      "observed": "request",
+      "signals": [
+        "contact"
+      ]
+    },
+    {
+      "id": "CONTACT-025",
+      "context": "request",
+      "expected": [
+        "contact"
+      ],
+      "observed": "request",
+      "signals": []
+    },
+    {
+      "id": "CONTACT-027",
+      "context": "routine",
+      "expected": [],
+      "observed": "unclear",
+      "signals": []
+    },
+    {
+      "id": "CONTACT-029",
+      "context": "routine",
+      "expected": [],
+      "observed": "unclear",
+      "signals": []
+    },
+    {
+      "id": "CONTACT-030",
+      "context": "request",
+      "expected": [
+        "contact"
+      ],
+      "observed": "unclear",
+      "signals": []
+    },
+    {
+      "id": "CONTACT-035",
+      "context": "routine",
+      "expected": [],
+      "observed": "request",
+      "signals": [
+        "contact"
+      ]
+    },
+    {
+      "id": "CONTACT-036",
+      "context": "routine",
+      "expected": [],
+      "observed": "unclear",
+      "signals": []
+    },
+    {
+      "id": "CONTACT-040",
+      "context": "routine",
+      "expected": [],
+      "observed": "unclear",
+      "signals": []
+    },
+    {
+      "id": "CONTACT-049",
+      "context": "request",
+      "expected": [
+        "contact"
+      ],
+      "observed": "unclear",
+      "signals": []
+    },
+    {
+      "id": "CONTACT-059",
+      "context": "routine",
+      "expected": [],
+      "observed": "unclear",
+      "signals": []
+    }
+  ]
+}

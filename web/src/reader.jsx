@@ -29,11 +29,13 @@ import {
   RotateCcw,
   Type,
 } from "lucide-react";
-import { assess, excerpt, validInput, MAX } from "./signals.js";
+import { inspectMessage, adviceFor } from "./triage.js";
+import { excerpt, validInput, MAX } from "./signals.js";
 import { examples, exercises, topics, channels, actions } from "./guidance.js";
 import { records, remember, clearRecords } from "./records.js";
 import "./reader.css";
 
+const study = new URLSearchParams(location.search).get("study") === "1";
 const prefix = import.meta.env.BASE_URL;
 const nav = [
   ["home", "문자 확인", MessageSquareText],
@@ -54,6 +56,7 @@ const pictos = {
 };
 const processSteps = ["문자 입력", "단서 확인", "다음 행동"];
 function Source({ name }) {
+  if (study) return null;
   const [title, url] = channels[name];
   return (
     <a href={url} target="_blank" rel="noreferrer noopener" className="source">
@@ -63,7 +66,14 @@ function Source({ name }) {
     </a>
   );
 }
-function Help({ embedded = false }) {
+function Help({ embedded = false, practice = false }) {
+  if (practice || study)
+    return (
+      <>
+        <h2 id="modal-name">연습용 도움 안내</h2>
+        <SafetyNote sample />
+      </>
+    );
   return (
     <div className="help">
       <h2 id={embedded ? undefined : "modal-name"}>지금 도움이 필요하신가요?</h2>
@@ -169,8 +179,8 @@ function Privacy() {
         주소도 열지 않습니다.
       </p>
       <p>
-        처음 사진을 읽을 때 인식 파일 약 9MB를 이 사이트에서 불러옵니다. 결과에는 틀린 글자가 있을 수
-        있어요.
+        처음 사진을 읽을 때 인식 파일 약 25MB를 받습니다. 기기에 따라 보조 도구 약 9MB가 더 필요할 수
+        있어요. 결과에는 틀린 글자가 있을 수 있어요.
       </p>
       <p>
         기록 저장을 선택하면 이 브라우저에 날짜·선택한 단서 종류·다음 행동만 최대 20건 남습니다. 같은
@@ -230,7 +240,96 @@ function PhotoCompare({ blob, clear }) {
     </div>
   );
 }
-function Home({ draft, setDraft, run, privacy }) {
+const shortcuts = [
+  ["contact", "새 번호로 연락하래요"],
+  ["money", "돈을 보내 달래요"],
+  ["secret", "인증번호나 신분증을 달래요"],
+  ["app", "앱을 깔거나 허용하래요"],
+  ["link", "문자 속 주소를 누르래요"],
+  ["unsure", "무슨 뜻인지 모르겠어요"],
+];
+function FirstStep({ topic, answer, sample, mixed = false }) {
+  const { title, step, ask } = adviceFor(topic, answer || "no");
+  return (
+    <section className="firstStep" aria-live="polite">
+      {sample && <p className="rehearse">연습 예시 · 실제로 전화하거나 정보를 보내지 마세요.</p>}
+      <h1>{title}</h1>
+      <p className="sub">{step}</p>
+      {mixed && (!answer || answer === "no") && (
+        <p className="also">새 연락처로 답하지 마세요. 전에 저장한 번호로 확인하세요.</p>
+      )}
+      {ask && (
+        <div className="callScript">
+          <Phone aria-hidden />
+          <div>
+            <b>아는 사람에게 이렇게 물어보세요</b>
+            <p>“{ask}”</p>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+function Shortcuts({ back, help, sample }) {
+  const [topic, choose] = useState("");
+  const region = useRef(null);
+  useEffect(() => {
+    if (!region.current) return;
+    window.scrollTo({ top: 0, behavior: "instant" });
+    const title = region.current.querySelector("h1");
+    title?.setAttribute("tabindex", "-1");
+    title?.focus({ preventScroll: true });
+  }, [topic]);
+  return (
+    <div className="inner quick" ref={region}>
+      {topic ? (
+        <>
+          <FirstStep topic={topic} sample={sample} />
+          <div className="paper">
+            <h2>이미 보냈거나 설치했다면</h2>
+            <SafetyNote sample={sample} />
+            {!sample && (
+              <button className="link" onClick={help}>
+                <LifeBuoy />
+                도움 전화 보기
+              </button>
+            )}
+          </div>
+          <button className="primary" onClick={() => choose("")}>
+            다른 상황 고르기
+          </button>
+        </>
+      ) : (
+        <>
+          <h1>무엇을 해 달라고 했나요?</h1>
+          <p className="sub">문자를 옮기지 않아도 돼요. 들은 말과 가까운 것을 하나 고르세요.</p>
+          <div className="choices">
+            {shortcuts.map(([id, label]) => {
+              const Icon = pictos[id] || Search;
+              return (
+                <button key={id} onClick={() => choose(id)}>
+                  <Icon aria-hidden />
+                  {label}
+                  <ChevronRight aria-hidden />
+                </button>
+              );
+            })}
+            <button className="urgentChoice" onClick={help}>
+              <LifeBuoy aria-hidden />
+              이미 보냈거나 설치했어요
+              <ChevronRight aria-hidden />
+            </button>
+          </div>
+        </>
+      )}
+      <button className="back" onClick={back}>
+        <ArrowLeft />
+        문자 입력으로 돌아가기
+      </button>
+    </div>
+  );
+}
+function Home({ draft, setDraft, run, privacy, quick }) {
   const text = useRef(),
     file = useRef(),
     task = useRef(),
@@ -284,17 +383,26 @@ function Home({ draft, setDraft, run, privacy }) {
     try {
       const { readPhoto } = await import("./photo.js");
       if (controller.signal.aborted) return;
-      let decoded;
+      let decoded, details;
       const value = await readPhoto(image, {
         signal: controller.signal,
         onProgress: loading,
+        onDetails: (d) => {
+          details = d;
+        },
         onPreview: (png) => {
           decoded = png;
         },
       });
       if (controller.signal.aborted) return;
       if (!value.trim()) throw new Error("글자가 보이도록 사진을 잘라 다시 선택해 주세요.");
-      edit(value, "photo", "사진에서 글자를 읽었어요. 확인 후 진행하세요.");
+      edit(
+        value,
+        "photo",
+        details?.uncertain || details?.engine === "standard"
+          ? "일부 글자가 틀렸을 수 있어요. 사진과 비교해 고치거나 상황을 직접 고르세요."
+          : "사진과 아래 글자가 같은지 확인하세요. 틀린 글자는 눌러서 고칠 수 있어요.",
+      );
       showPhoto(decoded);
       text.current?.focus({ preventScroll: true });
       text.current?.closest("form")?.scrollIntoView({ block: "start" });
@@ -335,6 +443,11 @@ function Home({ draft, setDraft, run, privacy }) {
         </div>
         <img width="418" height="250" src={prefix + "guide.svg"} alt="" />
       </div>
+      <button className="quickStart" onClick={quick}>
+        <MessageSquareText aria-hidden />
+        <span>문자 입력 없이 상황 고르기</span>
+        <ChevronRight aria-hidden />
+      </button>
       <form className="paper compose" onSubmit={submit}>
         <div className="headline">
           <label htmlFor="sms">문자 내용</label>
@@ -466,7 +579,8 @@ const highlights = {
   secret:
     /(?:인증\s*(?:번호|문자|코드)|비밀\s*번호|신분증|비번|주민\s*(?:등록)?\s*번호|개인\s*정보|OTP|CVC)/giu,
   app: /(?:앱\s*설치|설치|내려받|깔아|원격\s*(?:지원|조작|제어)|화면\s*공유|다운로드)/gu,
-  contact: /(?:새(?:로운)?\s*(?:번호|휴대폰|연락처)|이\s*번호|다른\s*번호|대화방|카톡|메신저)/gu,
+  contact:
+    /(?:새(?:로운)?\s*(?:번호|휴대폰|연락처)|이\s*번호|다른\s*(?:전화)?번호|지금\s*(?:전화)?번호|따로\s*적힌\s*번호|번호(?:가|를)?\s*바[꿔뀌뀐꿨뀝꾼]|대화방|카톡|메신저)/gu,
   urgent: /(?:지금\s*바로|지금|서둘러|즉시|마감\s*임박|오늘\s*안에|당장|급히|긴급|바로)/gu,
   money: /(?:송금|결제|이체|입금|납부|보증금|교통비|상품권|수수료|돈을)/gu,
 };
@@ -509,25 +623,25 @@ function SafetyNote({ sample }) {
   );
 }
 function Review({ draft, back, proceed, help, answer, setAnswer, active, setActive }) {
-  const result = assess(draft.value);
+  const result = inspectMessage(draft.value);
   const keys = result.signals.length ? result.signals : [result.topic];
   const key = active && Object.hasOwn(topics, active) ? active : keys[0];
   const custom = !keys.includes(key);
   const [picker, setPicker] = useState(false);
-  const [, detail, , advice] = topics[key];
-  const sample = draft.kind === "example";
+  const [, detail] = topics[key];
+  const sample = study || draft.kind === "example";
   const hasSeveral = keys.length > 1;
   const canAdd = Object.keys(highlights).some((id) => !keys.includes(id));
-  const questionText = "돈이나 정보를 보냈거나 앱 설치·원격 제어를 허용했나요?";
+  const questionText = "돈이나 정보를 보냈나요? 앱 설치나 원격 제어를 허용했나요?";
   return (
     <div className="inner">
       <Steps at={1} />
-      <h1>{result.signals.length ? "이 부분을 먼저 확인하세요" : "내용을 더 확인해 주세요"}</h1>
-      <p className="sub">
-        {sample
-          ? "연습 중입니다. 실제로 전화하거나 정보를 보내지 마세요."
-          : "일부 표현만 찾을 수 있어요. 보낸 사람이 누구인지는 알 수 없어요."}
-      </p>
+      <FirstStep
+        topic={key}
+        answer={answer}
+        sample={sample}
+        mixed={key !== "contact" && keys.includes("contact")}
+      />
       <div className="paper check">
         <div className="line">
           <h2>{draft.kind === "example" ? "연습 예시" : "입력한 내용"}</h2>
@@ -561,11 +675,7 @@ function Review({ draft, back, proceed, help, answer, setAnswer, active, setActi
           ) : (
             <p>{detail}</p>
           )}
-          <p>
-            <strong>
-              {answer && answer !== "no" ? "추가로 답하거나 보내지 말고 도움을 요청하세요." : advice}
-            </strong>
-          </p>
+          <p className="note">찾아낸 표현은 틀릴 수 있어요. 보낸 사람의 신원은 확인하지 못합니다.</p>
         </div>
         {!sample && canAdd && (
           <button className="link pickCue" onClick={() => setPicker(true)}>
@@ -965,7 +1075,7 @@ function Reader() {
       const target = e.state?.gn;
       if (
         sequence.current === e.state?.v &&
-        ["home", "review", "decision", "practice", "history"].includes(target)
+        ["home", "review", "decision", "practice", "history", "quick"].includes(target)
       )
         setScreen(target);
       else setScreen("home");
@@ -1004,7 +1114,7 @@ function Reader() {
     go("home", true);
   };
   const done = (choice, save) => {
-    const sample = draft.kind === "example";
+    const sample = study || draft.kind === "example";
     const status = sample
       ? "연습 예시는 기록에 남지 않습니다."
       : save
@@ -1039,16 +1149,18 @@ function Reader() {
             곁눈
           </button>
           <nav>
-            {nav.map(([name, label, Icon]) => (
-              <button
-                key={name}
-                aria-current={selected === name ? "page" : undefined}
-                onClick={() => openTab(name)}
-              >
-                <Icon />
-                {label}
-              </button>
-            ))}
+            {nav
+              .filter(([name]) => !study || name !== "history")
+              .map(([name, label, Icon]) => (
+                <button
+                  key={name}
+                  aria-current={selected === name ? "page" : undefined}
+                  onClick={() => openTab(name)}
+                >
+                  <Icon />
+                  {label}
+                </button>
+              ))}
           </nav>
           <div className="settings">
             <button aria-pressed={large} className="zoom" onClick={() => zoom(!large)}>
@@ -1062,6 +1174,11 @@ function Reader() {
         </div>
       </header>
       <main id="main" ref={h} key={screen}>
+        {study && (
+          <p className="rehearse">
+            연습 전용 · 가상 문자만 사용하세요. 전화 연결과 기록 저장이 꺼져 있어요.
+          </p>
+        )}
         {screen === "home" && (
           <Home
             draft={draft}
@@ -1071,8 +1188,16 @@ function Reader() {
               setAnswer("");
               setActive("");
             }}
+            quick={() => go("quick")}
             run={() => go("review")}
             privacy={() => show("privacy")}
+          />
+        )}
+        {screen === "quick" && (
+          <Shortcuts
+            back={() => go("home", true)}
+            help={help}
+            sample={study || draft.kind === "example"}
           />
         )}
         {screen === "review" && (
@@ -1096,7 +1221,7 @@ function Reader() {
           <Decide
             answer={answer}
             topic={active}
-            sample={draft.kind === "example"}
+            sample={study || draft.kind === "example"}
             back={() => go("review", true)}
             done={done}
             help={help}
@@ -1120,7 +1245,7 @@ function Reader() {
           ) : popup === "privacy" ? (
             <Privacy />
           ) : popup === "help" ? (
-            <Help />
+            <Help practice={screen === "practice" || draft.kind === "example" || info?.sample} />
           ) : (
             <>
               <h2 id="modal-name">곁눈 소개</h2>
@@ -1134,12 +1259,16 @@ function Reader() {
               </p>
               <Source name="guide" />
               <Source name="kisa" />
-              <a href="showcase.html" className="source">
-                화면과 검증 결과 보기 <ArrowRight size={18} />
-              </a>
-              <a href="?legacy=1" className="source">
-                기존 팀 예시 체험 열기 <ArrowRight size={18} />
-              </a>
+              {!study && (
+                <>
+                  <a href="showcase.html" className="source">
+                    화면과 검증 결과 보기 <ArrowRight size={18} />
+                  </a>
+                  <a href="?legacy=1" className="source">
+                    기존 팀 예시 체험 열기 <ArrowRight size={18} />
+                  </a>
+                </>
+              )}
             </>
           )}
         </Popup>
