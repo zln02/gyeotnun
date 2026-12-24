@@ -98,6 +98,8 @@ def test_scam_corpus_size_is_recorded() -> None:
     """
     if not corpus_index.SCAM_CASES:
         pytest.skip("SCAM_CASES 가 로컬에 없다 - 스킵")
+    if not any(c.origin == "public_data_warning" for c in corpus_index.SCAM_CASES):
+        pytest.skip("공공 경보문 21건은 이용 조건 확인 전이라 저장소에 없다 - 스킵")
     EXPECTED = 51  # 2026-08-12 기준 (relabeled 30 + public_data_warning 21)
     assert len(corpus_index.SCAM_CASES) == EXPECTED, (
         f"SCAM_CASES 가 {EXPECTED} → {len(corpus_index.SCAM_CASES)}건으로 바뀌었다.\n"
