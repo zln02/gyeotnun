@@ -64,6 +64,7 @@ def test_missing_key_raises_missing_key_error(monkeypatch):
 
 def test_unsupported_format_returns_failed_not_exception(monkeypatch):
     """★ 형식 미지원은 서버 오류가 아니라 '인식 실패' 결과다. 예외를 던지지 않는다."""
+    pytest.importorskip("cv2", reason="이미지 부품이 없는 가벼운 설치 - 스킵")
     monkeypatch.setattr(ocr.settings, "ANTHROPIC_API_KEY", "test-key-not-real")
     result = ocr.extract_from_image(b"this is not an image at all")
     assert result.status == "failed"

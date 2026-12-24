@@ -44,6 +44,8 @@ def test_embedding_success_path_reports_embedding_mode():
 def test_embedding_failure_falls_back_to_bm25(caplog):
     """임베딩이 EmbeddingUnavailableError 를 던지면(키 없음/타임아웃/API 오류 등
     전부 이 예외 하나로 온다) BM25 로 자동 폴백해야 하고, 그 사실이 로그에 남아야 한다."""
+    if not corpus_index.OFFICIAL_DOCS:
+        pytest.skip("OFFICIAL_DOCS 가 로컬에 없다 - 스킵")
     with patch(
         "services.embeddings.match_embedding_docs",
         side_effect=EmbeddingUnavailableError("모의 실패: 타임아웃"),
@@ -304,8 +306,21 @@ import threading as _threading  # noqa: E402
 import time as _time  # noqa: E402
 
 
+def _fake_torch(monkeypatch):
+    """torch(1.1GB)를 깔지 않은 환경에서도 로더의 락을 실제로 시험한다. 스레드 수 설정만 흉내 낸다."""
+    import importlib.util
+    import types
+
+    if importlib.util.find_spec("torch") is None:
+        mod = types.ModuleType("torch")
+        mod.set_num_threads = lambda n: None
+        monkeypatch.setitem(sys.modules, "torch", mod)
+
+
 def test_local_model_is_loaded_exactly_once_under_concurrency(monkeypatch):
     from services import embeddings as emb
+
+    _fake_torch(monkeypatch)
 
     calls = {"n": 0}
     lock = _threading.Lock()
@@ -348,6 +363,8 @@ def test_failed_load_does_not_poison_the_singleton(monkeypatch):
     반쯤 만들어진 객체가 남으면 그 프로세스는 재시작 전까지 영구히 BM25 로만 답한다.
     """
     from services import embeddings as emb
+
+    _fake_torch(monkeypatch)
 
     import sys as _sys
     import types as _types
