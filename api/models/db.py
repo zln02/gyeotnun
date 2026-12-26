@@ -120,7 +120,7 @@ class Tagging(Base):
 
 # --------------------------------------------------------- 5. training_cards
 class TrainingCard(Base):
-    """매일 5분 훈련 카드. corpus 기반 RAG로 생성/보강한다(장지석)."""
+    """매일 5분 훈련 카드. corpus 기반 RAG로 생성/보강한다(팀원 C)."""
 
     __tablename__ = "training_cards"
 

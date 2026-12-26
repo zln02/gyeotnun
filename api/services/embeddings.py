@@ -1,6 +1,6 @@
 """
 곁눈(Gyeotnun) - 임베딩 기반 공식 문서 검색
-담당: 김유리 (검색)
+담당: 팀원 D (검색)
 
 BM25(corpus_index.match_official_docs)와는 완전히 다른, 의미 기반 검색이다.
 같은 OFFICIAL_CHUNKS(공식 문서 재청킹 결과)를 벡터로 미리 인덱싱해 두고,

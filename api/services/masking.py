@@ -1,6 +1,6 @@
 """
 곁눈(Gyeotnun) - 비식별화(마스킹) 모듈
-담당: 박진 (인식·마스킹)
+담당: 팀원 A (인식·마스킹)
 
 ★ 왜 만드는가 (보안성 배점 대응)
   시니어가 올리는 카카오톡 캡처에는 본인·지인의 전화번호, 계좌번호, 얼굴이
@@ -357,7 +357,7 @@ def mask_text(text: str) -> MaskResult:
 
 
 def mask_image_faces(image_bytes: bytes) -> Tuple[bytes, List[dict]]:
-    """TODO(박진): 이미지 속 얼굴 비식별화.
+    """TODO(팀원 A): 이미지 속 얼굴 비식별화.
 
     계획
       1) Google Vision faceDetection 으로 bounding box 획득

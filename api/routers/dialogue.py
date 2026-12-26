@@ -1,7 +1,7 @@
 """
 S3 - 질문 카드 (★ 서비스의 핵심 화면)
 POST /api/v1/checks/{check_id}/dialogue
-담당: 김태희 (프롬프트) / 박진영 (계약)
+담당: 팀원 B (프롬프트) / 박진영 (계약)
 
 응답의 question 은 반드시 prompt_chain.validate_question() 을 통과한다.
 mock 응답도 예외 없이 같은 검증을 통과시킨다 — 시연에서 나가는 문장도

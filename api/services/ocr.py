@@ -1,6 +1,6 @@
 """
 곁눈(Gyeotnun) - 이미지/링크에서 텍스트 추출
-담당: 박진 (인식)
+담당: 팀원 A (인식)
 
 입력 3종
   - image : 카카오톡 캡처, 유튜브 썸네일 사진 → Claude Vision (멀티모달)으로 직접 추출
@@ -26,7 +26,7 @@ from config import MissingKeyError, settings
 
 log = logging.getLogger("gyeotnun.ocr")
 
-# 주제 영역 추정용 키워드 (간이 규칙 기반. 추후 분류 모델로 교체 - TODO 박진)
+# 주제 영역 추정용 키워드 (간이 규칙 기반. 추후 분류 모델로 교체 - TODO 팀원 A)
 # NOTE: '계좌', '입금' 같은 단어는 개인정보 문맥에서도 흔히 나와 도메인 오판을 유발한다.
 #       (실측: "지원금 ... 계좌 123-456-789012" 가 policy 가 아닌 finance 로 분류됨)
 #       → 주제 판별 키워드에서 제외하고, masking.py 의 신호로만 다룬다.
@@ -303,7 +303,7 @@ def extract_from_image(image_bytes: bytes) -> ExtractResult:
         return _extract_local(image_bytes)
 
     if not settings.has_llm:
-        raise MissingKeyError("ANTHROPIC_API_KEY", owner="박진")
+        raise MissingKeyError("ANTHROPIC_API_KEY", owner="팀원 A")
 
     media_type = _detect_media_type(image_bytes)
     if media_type is None:
@@ -346,7 +346,7 @@ def extract_from_image(image_bytes: bytes) -> ExtractResult:
 
 
 def extract_from_link(url: str) -> ExtractResult:
-    """TODO(박진): 링크에서 제목/본문 추출.
+    """TODO(팀원 A): 링크에서 제목/본문 추출.
 
     - youtube.com / youtu.be → oEmbed 로 제목, 가능하면 자막 API
     - 그 외 → HTML <title> + 본문 텍스트 (readability 계열)

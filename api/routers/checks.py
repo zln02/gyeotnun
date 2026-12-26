@@ -2,7 +2,7 @@
 S1/S2 - 업로드 & 근거 수집
 POST /api/v1/checks
 GET  /api/v1/checks/{check_id}/evidence
-담당: 박진영(계약) / 박진(OCR·마스킹) / 김유리(검색)
+담당: 박진영(계약) / 팀원 A(OCR·마스킹) / 팀원 D(검색)
 """
 from __future__ import annotations
 

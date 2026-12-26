@@ -20,22 +20,22 @@
 
 | 이름 | 역할 | 맡은 일 | 산출물 |
 |---|---|---|---|
-| **박진** | PM · 데이터 통합 | 통합 근거표 · 문제 정의 | 최종 기획서 |
-| **김태희** | 공식 근거 검증 | 기관 · 연도 · 페이지 · URL | 근거표 |
-| **장지석** | 사례 분석 | 중복 제거 사례표 | 대표 질문 |
+| **팀원 A** | PM · 데이터 통합 | 통합 근거표 · 문제 정의 | 최종 기획서 |
+| **팀원 B** | 공식 근거 검증 | 기관 · 연도 · 페이지 · URL | 근거표 |
+| **팀원 C** | 사례 분석 | 중복 제거 사례표 | 대표 질문 |
 | **박진영** | 백엔드 · 배포 | 공식 검색과 질문 생성 API | 배포 환경 |
-| **김유리** | 프론트 · 시니어 UX | 공유 → 질문 → 판단 → 복습 | 화면 |
-| **조희진** | UX 검증 · 데모 시나리오 · 성과 시각화 | 실제 화면 | 심사자료 시각화 |
+| **팀원 D** | 프론트 · 시니어 UX | 공유 → 질문 → 판단 → 복습 | 화면 |
+| **팀원 E** | UX 검증 · 데모 시나리오 · 성과 시각화 | 실제 화면 | 심사자료 시각화 |
 
 ### 표 2 — 코드 폴더 담당 (저장소 기준, 실무)
 
 | 담당 | 영역 | 주요 파일 |
 |---|---|---|
-| **박진** | 인식 · 마스킹 | `api/services/ocr.py`, `api/services/masking.py` |
-| **김유리** | 검색 · 공공데이터 대조 | `api/services/search.py` |
-| **김태희** | 프롬프트 (판정 억제) | `api/services/prompt_chain.py` |
-| **장지석** | 태깅 · RAG · 코퍼스 | `api/services/tagger.py`, `api/services/rag.py`, `corpus/` |
-| **조희진** | 프론트 | `web/` 전체 |
+| **팀원 A** | 인식 · 마스킹 | `api/services/ocr.py`, `api/services/masking.py` |
+| **팀원 D** | 검색 · 공공데이터 대조 | `api/services/search.py` |
+| **팀원 B** | 프롬프트 (판정 억제) | `api/services/prompt_chain.py` |
+| **팀원 C** | 태깅 · RAG · 코퍼스 | `api/services/tagger.py`, `api/services/rag.py`, `corpus/` |
+| **팀원 E** | 프론트 | `web/` 전체 |
 | **박진영** | API · DB · 배포 | `api/main.py`, `api/routers/`, `api/models/`, `docker-compose.yml`, `deploy/` |
 
 > 남의 폴더를 고쳐야 하면 먼저 담당자에게 말하세요.
