@@ -1,6 +1,6 @@
 """
 곁눈(Gyeotnun) - 판정 억제 질문 생성 체인  ★ 서비스 정체성 모듈
-담당: 김태희 (프롬프트)
+담당: 팀원 B (프롬프트)
 
 이 서비스는 "이건 가짜입니다"라고 말하지 않는다.
 기존 팩트체크 서비스가 실패한 지점이 바로 그것이다.
@@ -602,7 +602,7 @@ def _question_driver(
       4) 전부 실패하면 FALLBACK_QUESTION 으로 내려가고 그 사실을 로그로 남긴다
     """
     if not settings.has_llm:
-        raise MissingKeyError("ANTHROPIC_API_KEY", owner="김태희")
+        raise MissingKeyError("ANTHROPIC_API_KEY", owner="팀원 B")
 
     _STATS["calls"] += 1
     allowed = [r.get("url") for r in references if r.get("url")]

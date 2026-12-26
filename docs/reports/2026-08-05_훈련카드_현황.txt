@@ -79,7 +79,7 @@ def pick_today_card(error_type):
 ```python
 # api/services/rag.py:53
 def generate_card_from_corpus(doc, target_error_type):
-    """TODO(장지석): 공공데이터 원문 1건 → 훈련카드 1장 변환."""
+    """TODO(팀원 C): 공공데이터 원문 1건 → 훈련카드 1장 변환."""
     ...
     raise NotImplementedError("generate_card_from_corpus 미구현. sample_cards.json 을 사용하세요.")
 ```

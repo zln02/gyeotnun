@@ -1,7 +1,7 @@
 """곁눈 도메인 서비스 패키지.
 
-ocr(박진) / masking(박진) / search(김유리) / prompt_chain(김태희) /
-tagger(장지석) / rag(장지석)
+ocr(팀원 A) / masking(팀원 A) / search(팀원 D) / prompt_chain(팀원 B) /
+tagger(팀원 C) / rag(팀원 C)
 
 공통 규칙
 - 각 모듈은 키가 없으면 config.MissingKeyError 를 던진다. 라우터가 501로 변환한다.

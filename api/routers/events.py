@@ -2,7 +2,7 @@
 사용자 행동 계측
 POST /api/v1/events           이벤트 1건 기록 (fire-and-forget)
 GET  /api/v1/events/summary   화면별 체류시간·이탈률·클릭수·근거링크 클릭률 집계
-담당: 박진영 (API·DB) / 조희진 (프론트 계측 설계)
+담당: 박진영 (API·DB) / 팀원 E (프론트 계측 설계)
 
 8/5 60대 사용성 테스트에서 정량 데이터를 얻기 위해 추가한다. verdict/tagging 과
 달리 이 라우터는 서비스의 핵심 판단 로직과 무관한 관측용 데이터라 ?mock=1 개념이

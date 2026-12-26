@@ -2,7 +2,7 @@
 S5 - 오늘의 5분 훈련
 GET  /api/v1/training/today    오늘의 카드 1장
 POST /api/v1/training/result   ★ 2026-08-20 신설 - 푼 결과를 남긴다
-담당: 장지석 (RAG)
+담당: 팀원 C (RAG)
 
 ★ 왜 result 를 새로 만들었나
   전에는 카드를 **주기만** 하고 결과를 받는 곳이 없었다. 그래서 "훈련을 했는가"도

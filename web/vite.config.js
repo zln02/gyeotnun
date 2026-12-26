@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// 곁눈 프론트 개발 서버 설정 (담당: 조희진)
+// 곁눈 프론트 개발 서버 설정 (담당: 팀원 E)
 export default defineConfig({
   plugins: [react()],
   base: process.env.VITE_STATIC_DEMO === '1' ? '/gyeotnun/' : '/',

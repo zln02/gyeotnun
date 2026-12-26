@@ -1,6 +1,6 @@
 """
 곁눈(Gyeotnun) - 오판유형 태깅
-담당: 장지석 (태깅)
+담당: 팀원 C (태깅)
 
 곁눈이 남기는 데이터는 '이 사람이 속았다'가 아니라
 '이 사람은 어떤 종류의 정보에 약한가' 이다. 그 유형이 훈련 카드로 연결된다.
@@ -30,7 +30,7 @@ ERROR_TYPES = (
     "overgeneralization",
 )
 
-# 신호 → 오판유형 가중치 (규칙 기반 v1. 라벨 200건 모이면 분류기로 교체 - TODO 장지석)
+# 신호 → 오판유형 가중치 (규칙 기반 v1. 라벨 200건 모이면 분류기로 교체 - TODO 팀원 C)
 SIGNAL_WEIGHTS = {
     "number_mismatch": {"number_condition": 0.5},
     "condition_omitted": {"number_condition": 0.4, "overgeneralization": 0.3},

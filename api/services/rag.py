@@ -1,6 +1,6 @@
 """
 곁눈(Gyeotnun) - 훈련카드 생성 (RAG)
-담당: 장지석 (RAG·코퍼스)
+담당: 팀원 C (RAG·코퍼스)
 
 흐름
   corpus/public_data (공공데이터 577건)
@@ -51,7 +51,7 @@ def pick_today_card(error_type: Optional[str] = None) -> Optional[dict]:
 
 
 def generate_card_from_corpus(doc: dict, target_error_type: str) -> dict:
-    """TODO(장지석): 공공데이터 원문 1건 → 훈련카드 1장 변환.
+    """TODO(팀원 C): 공공데이터 원문 1건 → 훈련카드 1장 변환.
 
     규칙 기반 변형(권장, 검증 가능)::
         number_condition        : 원문에서 조건절('~인 경우', '~이하') 을 지운 문장을 오답으로
@@ -62,7 +62,7 @@ def generate_card_from_corpus(doc: dict, target_error_type: str) -> dict:
     LLM 은 '문장 다듬기'에만 쓰고, 정답 판정 근거는 항상 원문에 남긴다.
     """
     if not settings.has_llm:
-        raise MissingKeyError("ANTHROPIC_API_KEY", owner="장지석")
+        raise MissingKeyError("ANTHROPIC_API_KEY", owner="팀원 C")
     raise NotImplementedError("generate_card_from_corpus 미구현. sample_cards.json 을 사용하세요.")
 
 

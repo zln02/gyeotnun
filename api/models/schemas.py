@@ -2,7 +2,7 @@
 곁눈(Gyeotnun) - API 요청/응답 Pydantic 스키마
 담당: 박진영 (API 계약)
 
-이 파일이 프론트(조희진)와 백엔드의 유일한 계약서다.
+이 파일이 프론트(팀원 E)와 백엔드의 유일한 계약서다.
 필드명을 바꿀 때는 반드시 팀 채널에 공지할 것.
 """
 from __future__ import annotations
@@ -30,7 +30,7 @@ VerdictHint = Literal["needs_check", "partially_matched", "no_source_found"]
 
 # ---------------------------------------------------------------- S1: 업로드
 class MaskedItem(BaseModel):
-    """비식별화된 항목 1건 (박진 - masking.py)."""
+    """비식별화된 항목 1건 (팀원 A - masking.py)."""
     type: Literal["phone", "account", "rrn", "face", "card"] = Field(..., description="비식별 대상 유형")
     original_hint: str = Field(..., description="어떤 형태였는지 힌트(원문 저장 아님, 예: '010-****-****')")
     count: int = Field(1, ge=1, description="같은 유형이 몇 건 마스킹되었는지")
@@ -163,7 +163,7 @@ class VerdictRequest(BaseModel):
 class VerdictResponse(BaseModel):
     """POST /api/v1/checks/{check_id}/verdict 응답."""
     check_id: str
-    tagged_error_type: ErrorType = Field(..., description="이번 건에서 관찰된 오판 유형 (장지석 - tagger.py)")
+    tagged_error_type: ErrorType = Field(..., description="이번 건에서 관찰된 오판 유형 (팀원 C - tagger.py)")
     confidence: float = Field(..., ge=0.0, le=1.0, description="태깅 신뢰도")
     message: str = Field(..., description="비난하지 않는 톤의 마무리 문장")
 
@@ -175,7 +175,7 @@ class TrainingItem(BaseModel):
 
 
 class TrainingCardResponse(BaseModel):
-    """GET /api/v1/training/today 응답 (장지석 - rag.py)."""
+    """GET /api/v1/training/today 응답 (팀원 C - rag.py)."""
     card_id: str
     target_error_type: ErrorType
     content: str = Field(..., description="훈련 지문 (5분 안에 읽히는 짧은 글)")

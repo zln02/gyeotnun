@@ -1,6 +1,6 @@
 """
 곁눈(Gyeotnun) - 공공데이터 대조 + 실시간 검색
-담당: 김유리 (검색)
+담당: 팀원 D (검색)
 
 역할
   추출된 텍스트에서 '확인 포인트'를 뽑고, 실제로 존재하는 출처를 모아 온다.
@@ -334,7 +334,7 @@ def search_corpus(query: str, domain: str | None = None, limit: int = 5) -> List
 
     아직 원문이 수집되지 않아 현재는 항상 빈 리스트를 돌려준다(폴더가 비어 있음).
     수집이 끝나면 collect_evidence() 에서 corpus_index 결과에 보조로 합쳐진다.
-    TODO(김유리): 임베딩 기반 유사도 검색으로 교체 (장지석 RAG 인덱스와 공유).
+    TODO(팀원 D): 임베딩 기반 유사도 검색으로 교체 (팀원 C RAG 인덱스와 공유).
     """
     if not CORPUS_DIR.exists():
         return []
@@ -369,7 +369,7 @@ def search_corpus(query: str, domain: str | None = None, limit: int = 5) -> List
 
 
 def search_web(query: str, display: int = 5) -> List[dict]:
-    """TODO(김유리): 네이버 검색 API(news/webkr) 호출.
+    """TODO(팀원 D): 네이버 검색 API(news/webkr) 호출.
 
     구현 스케치::
 
@@ -385,7 +385,7 @@ def search_web(query: str, display: int = 5) -> List[dict]:
     ★ 응답에 실제로 들어 있던 링크만 references 에 담는다. 가공/추측 금지.
     """
     if not settings.has_search:
-        raise MissingKeyError("NAVER_CLIENT_ID / NAVER_CLIENT_SECRET", owner="김유리")
+        raise MissingKeyError("NAVER_CLIENT_ID / NAVER_CLIENT_SECRET", owner="팀원 D")
     raise NotImplementedError("search_web 미구현. ?mock=1 을 사용하세요.")
 
 
