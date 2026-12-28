@@ -33,6 +33,6 @@ python-multipart==0.0.32        # multipart 업로드(이미지) 처리에 필�
 SQLAlchemy==2.0.36
 httpx==0.28.1                   # 외부 API 호출 (mock 에서는 쓰이지 않지만 import 경로에 있다)
 anthropic==0.120.0              # 질문 생성 클라이언트 (mock 에서는 호출하지 않는다)
-python-dotenv==1.0.1
+python-dotenv==1.2.2
 rank-bm25==0.2.2                # 코퍼스가 없어도 corpus_index import 에 필요
 numpy==2.2.1                    # 임베딩 벡터 연산 (mock 에서는 쓰이지 않지만 import 경로에 있다)
