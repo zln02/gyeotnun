@@ -6,4 +6,4 @@
 
 pytesseract==0.3.13          # Tesseract 바인딩 (시스템 tesseract-ocr 필요)
 easyocr==1.7.2                # 딥러닝 기반 OCR (torch CPU 로 동작)
-sentence-transformers==3.3.1  # 로컬 임베딩 (multilingual-e5-small, ko-sroberta 등)
+sentence-transformers==5.6.0  # 로컬 임베딩 (multilingual-e5-small, ko-sroberta 등)

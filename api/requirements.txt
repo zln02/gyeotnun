@@ -9,7 +9,7 @@ SQLAlchemy==2.0.36
 psycopg2-binary==2.9.10         # PostgreSQL 드라이버 (docker-compose 용)
 httpx==0.28.1                   # 외부 API 호출 (네이버/Vision)
 anthropic==0.120.0              # Claude API (질문 생성). 0.42 는 output_config/adaptive thinking 미지원
-python-dotenv==1.0.1
+python-dotenv==1.2.2
 rank-bm25==0.2.2                # 공식 문서(OFFICIAL_DOCS) 검색 - BM25Okapi
 numpy==2.2.1                     # 임베딩 벡터 연산(코사인 유사도)
 # 임베딩 검색(services/embeddings.py) - Upstage Solar Embedding, httpx 로 REST 직접 호출
@@ -20,8 +20,8 @@ numpy==2.2.1                     # 임베딩 벡터 연산(코사인 유사도)
 #   실측 근거: docs/evaluation/local_embeddings_report.md
 #   torch 가 무겁지만(약 1.1GB) CPU 전용 휠을 쓴다 - GPU 라이브러리는 불필요.
 --extra-index-url https://download.pytorch.org/whl/cpu
-torch==2.5.1
-sentence-transformers==3.3.1
+torch==2.13.0
+sentence-transformers==5.6.0
 
 # 로컬 OCR (OCR_PROVIDER=local, 기본). 이미지를 외부로 보내지 않는 오프라인 OCR.
 #   구성은 튜닝 실험 baseline(모바일 검출기+문서전처리off+mkldnn on+말풍선필터).
@@ -30,4 +30,4 @@ paddlepaddle==3.0.0
 paddleocr==3.7.0
 
 # dev
-pytest==8.3.4
+pytest==9.0.3
